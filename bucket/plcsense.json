@@ -1,16 +1,39 @@
 {
-    "version": "1.5.4",
+    "version": "1.5.5",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.5.4#/plcsense.tar.gz",
-        "hash": "sha256:2e6f5289ddd8caa23c0c93ba208a684a9f0d6847e947b7f7da30407dbf748513"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.5.5#/plcsense.tar.gz",
+        "hash": "sha256:f61e55ae54e8fb161acc8fce75edffa64cec9715d3a82d873fb1304a1a6e0619"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
         "url": "https://api.zeugwerk.dev/version?tool=plcsense",
         "regex": "([\\d.]+)"
     },
-    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}}
+    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
+    "notes":     [
+        "  - feat: declarations from compiled libraries match their source (#12)",
+        "    Compiled libraries built with TwinCAT 3.1.4026 now come with their documentation and enumeration members. Their comments are stored obfuscated and their enumerations in a form that was not read, so both were missing before",
+        "    Declarations synthesized from compiled libraries, built with TwinCAT 3.1.4024 or 3.1.4026, now also keep access modifiers and ABSTRACT/FINAL, {attribute} pragmas such as qualified_only, strict, hide and monitoring, which accessors (GET/SET) a property has, initial values, VAR_INST, VAR_STAT, CONSTANT and PERSISTENT sections, AT %I* and %Q* addresses, //< documentation of variables and DUT members, union members, BIT fields, the base interfaces of an interface, VAR_IN_OUT ARRAY[*] and ANY parameters, and symbolic array bounds and string lengths such as ParameterList.MaxAxesCount",
+        "    Comments that the TwinCAT 3.1.4024 language model does not store stay missing: those of hidden declarations ({attribute 'hide'}, conditionalshow) and the continuation lines of a multi-line //< comment",
+        "    Variables of compiled libraries declared at a fixed address keep it, for example AT %IX0.3 or AT %MW10, once plcsense runs on a Pasta release whose object-graph reader decodes arrays of primitives. With an older Pasta such an address is left out, as before; incomplete addresses (AT %I*, AT %Q*) are kept either way, [7631fa5](https://github.com/Zeugwerk/plcsense/commit/7631fa55c99b8fdfc1f8d3edb1705c0d7a8c29c2)",
+        "  - feat: plcsense setup copilot connects the GitHub Copilot app and Copilot CLI (#9)",
+        "    `plcsense setup copilot` adds plcsense to `~/.copilot/mcp-config.json` (`$COPILOT_HOME/mcp-config.json` when that variable is set). The GitHub Copilot app is built on Copilot CLI and reads the same file, so one entry serves both. Sessions started afterwards have plcsense; a running session keeps its servers. Other servers in the file stay as they are",
+        "    `plcsense setup copilot --project` writes `.github/mcp.json`, the file GitHub uses for an MCP config committed to a repository. Copilot Chat in VS Code reads neither file and keeps using `plcsense setup vscode`",
+        "    The Windows installer and `plcsense install` find GitHub Copilot by its `copilot` command or its config folder and offer to connect it. `plcsense update` repoints the entry and `plcsense uninstall` removes it, [acc6b50](https://github.com/Zeugwerk/plcsense/commit/acc6b50d6c3f87ec88f8e42766949deb65d02e20)",
+        "  - fix: plcsense in TwinCAT CoAgent follows the solution open in XAE",
+        "    CoAgent starts its add-on servers once, often before XAE has opened the",
+        "    solution, and passes --active_solution only when one was open then; it never",
+        "    restarts them when the solution changes. plcsense then worked on CoAgent's own",
+        "    python folder, found no .sln and did not recognise CoAgent as the host",
+        "    Under CoAgent, plcsense now asks the XAE shell which solution is open, over the",
+        "    local endpoint CoAgent provides to its add-ons. Before a tool call (at most every",
+        "    2 s, 2 s timeout) it reads which TwinCAT projects are loaded and takes the folder",
+        "    of the .sln that names one as the root. That root ranks after client roots and",
+        "    before --active_solution; when XAE does not answer, the last answer stays. The",
+        "    same endpoint also marks CoAgent as the host, so plcsense's Infosys lookups are",
+        "    off there even without --active_solution, [0b530e3](https://github.com/Zeugwerk/plcsense/commit/0b530e325bb77036f09b7ac26568b6db57a2d9ce)"
+    ]
 }
