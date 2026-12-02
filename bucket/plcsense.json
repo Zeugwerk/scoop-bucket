@@ -1,11 +1,11 @@
 {
-    "version": "1.4.2",
+    "version": "1.4.3",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.4.2#/plcsense.tar.gz",
-        "hash": "sha256:51a4b7e02ee79667c10f42d58f82e0ff901562803637ec9a65a76130ab1bf0e8"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.4.3#/plcsense.tar.gz",
+        "hash": "sha256:374ad98f090812a7a6a0217a0d6a33f201a166cab307f8f359e032d2ee6e35a1"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,17 +14,9 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: plcsense in TwinCAT CoAgent follows the solution open in XAE",
-        "    CoAgent starts its add-on servers once, often before XAE has opened the",
-        "    solution, and passes --active_solution only when one was open then; it never",
-        "    restarts them when the solution changes. plcsense then worked on CoAgent's own",
-        "    python folder, found no .sln and did not recognise CoAgent as the host",
-        "    Under CoAgent, plcsense now asks the XAE shell which solution is open, over the",
-        "    local endpoint CoAgent provides to its add-ons. Before a tool call (at most every",
-        "    2 s, 2 s timeout) it reads which TwinCAT projects are loaded and takes the folder",
-        "    of the .sln that names one as the root. That root ranks after client roots and",
-        "    before --active_solution; when XAE does not answer, the last answer stays. The",
-        "    same endpoint also marks CoAgent as the host, so plcsense's Infosys lookups are",
-        "    off there even without --active_solution, [1fb70f6](https://github.com/Zeugwerk/plcsense/commit/1fb70f6329c2884b76820d2b3e24c373a708b032)"
+        "  - feat: plcsense setup copilot connects the GitHub Copilot app and Copilot CLI (#10)",
+        "    `plcsense setup copilot` adds plcsense to `~/.copilot/mcp-config.json` (`$COPILOT_HOME/mcp-config.json` when that variable is set). The GitHub Copilot app is built on Copilot CLI and reads the same file, so one entry serves both. Sessions started afterwards have plcsense; a running session keeps its servers. Other servers in the file stay as they are",
+        "    `plcsense setup copilot --project` writes `.github/mcp.json`, the file GitHub uses for an MCP config committed to a repository. Copilot Chat in VS Code reads neither file and keeps using `plcsense setup vscode`",
+        "    The Windows installer and `plcsense install` find GitHub Copilot by its `copilot` command or its config folder and offer to connect it. `plcsense update` repoints the entry and `plcsense uninstall` removes it, [5966d0e](https://github.com/Zeugwerk/plcsense/commit/5966d0e6c75293413c34de965d29b85bdbc28cc1)"
     ]
 }
