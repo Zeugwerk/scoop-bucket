@@ -1,11 +1,11 @@
 {
-    "version": "1.15.22",
+    "version": "1.15.23",
     "description": "Zeugwerk build tool for TwinCAT PLC projects",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=zkmake&version=1.15.22#/zkmake.tar.gz",
-        "hash": "sha256:3e1542c32bf1287340b16ce4915fe3a52b3abc9db9e7188cc837cf989abe3f0e"
+        "url": "https://api.zeugwerk.dev/download?tool=zkmake&version=1.15.23#/zkmake.tar.gz",
+        "hash": "sha256:6308a35df0fe19f2b8b1decb805a384d0bdff452eafd23b13994b47068b27077"
     }},
     "bin": "zkmake.exe",
     "checkver":     {
