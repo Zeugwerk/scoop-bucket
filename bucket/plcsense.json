@@ -1,11 +1,11 @@
 {
-    "version": "1.4.3",
+    "version": "1.4.4",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.4.3#/plcsense.tar.gz",
-        "hash": "sha256:374ad98f090812a7a6a0217a0d6a33f201a166cab307f8f359e032d2ee6e35a1"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.4.4#/plcsense.tar.gz",
+        "hash": "sha256:18bf3acd718d4f00407fcd92ec24427badc4f8e35ad75a3e491275930e2fa592"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,9 +14,10 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - feat: plcsense setup copilot connects the GitHub Copilot app and Copilot CLI (#10)",
-        "    `plcsense setup copilot` adds plcsense to `~/.copilot/mcp-config.json` (`$COPILOT_HOME/mcp-config.json` when that variable is set). The GitHub Copilot app is built on Copilot CLI and reads the same file, so one entry serves both. Sessions started afterwards have plcsense; a running session keeps its servers. Other servers in the file stay as they are",
-        "    `plcsense setup copilot --project` writes `.github/mcp.json`, the file GitHub uses for an MCP config committed to a repository. Copilot Chat in VS Code reads neither file and keeps using `plcsense setup vscode`",
-        "    The Windows installer and `plcsense install` find GitHub Copilot by its `copilot` command or its config folder and offer to connect it. `plcsense update` repoints the entry and `plcsense uninstall` removes it, [5966d0e](https://github.com/Zeugwerk/plcsense/commit/5966d0e6c75293413c34de965d29b85bdbc28cc1)"
+        "  - feat: declarations from compiled libraries match their source (#12)",
+        "    Compiled libraries built with TwinCAT 3.1.4026 now come with their documentation and enumeration members. Their comments are stored obfuscated and their enumerations in a form that was not read, so both were missing before",
+        "    Declarations synthesized from compiled libraries, built with TwinCAT 3.1.4024 or 3.1.4026, now also keep access modifiers and ABSTRACT/FINAL, {attribute} pragmas such as qualified_only, strict, hide and monitoring, which accessors (GET/SET) a property has, initial values, VAR_INST, VAR_STAT, CONSTANT and PERSISTENT sections, AT %I* and %Q* addresses, //< documentation of variables and DUT members, union members, BIT fields, the base interfaces of an interface, VAR_IN_OUT ARRAY[*] and ANY parameters, and symbolic array bounds and string lengths such as ParameterList.MaxAxesCount",
+        "    Comments that the TwinCAT 3.1.4024 language model does not store stay missing: those of hidden declarations ({attribute 'hide'}, conditionalshow) and the continuation lines of a multi-line //< comment",
+        "    Variables of compiled libraries declared at a fixed address keep it, for example AT %IX0.3 or AT %MW10, once plcsense runs on a Pasta release whose object-graph reader decodes arrays of primitives. With an older Pasta such an address is left out, as before; incomplete addresses (AT %I*, AT %Q*) are kept either way, [b6f0a0f](https://github.com/Zeugwerk/plcsense/commit/b6f0a0fa39778a3e1384fa657c9d110a162936a9)"
     ]
 }
