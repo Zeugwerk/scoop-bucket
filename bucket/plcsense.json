@@ -1,22 +1,16 @@
 {
-    "version": "1.4.5",
+    "version": "1.6.1",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.4.5#/plcsense.tar.gz",
-        "hash": "sha256:6c76176cdea86d0dc4a01a026c70823cec2f8bfb5214e102fc7abe5aa8b11d97"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.1#/plcsense.tar.gz",
+        "hash": "sha256:bf637f7220e776d2cc9a9ddf67747b464fd7dc5ad621fcdb7436e4c7c704f9fa"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
         "url": "https://api.zeugwerk.dev/version?tool=plcsense",
         "regex": "([\\d.]+)"
     },
-    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
-    "notes":     [
-        "  - feat: plcsense asks long-term evaluators on Windows to buy a licence (#16)",
-        "    The evaluation licence keeps working without a time limit. After 30 days of evaluation, plcsense on Windows shows a small window of its own at most once a week while someone uses it from an app: the plcsense.com banner, a short thank-you with the date the evaluation started, \"Buy a licence\" (opens plcsense.com/buy) and \"Later\". A line underneath says how to uninstall plcsense for the way it was installed, for people who no longer use it",
-        "    \"Later\" and the close button work after five seconds, and \"Don't remind me for 30 days\" pauses the reminder for a month. The window stays on top but does not take the keyboard focus, and the coding agent is never asked to pass the message on",
-        "    Bought licences, Creator subscriptions and Creator trials never see it, and neither do CI runs, services, SSH sessions, macOS or Linux, [26898e6](https://github.com/Zeugwerk/plcsense/commit/26898e6144be08022efc14c94f56e52aa6a131ed)"
-    ]
+    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}}
 }
