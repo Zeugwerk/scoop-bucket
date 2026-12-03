@@ -1,11 +1,11 @@
 {
-    "version": "1.4.4",
+    "version": "1.4.5",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.4.4#/plcsense.tar.gz",
-        "hash": "sha256:18bf3acd718d4f00407fcd92ec24427badc4f8e35ad75a3e491275930e2fa592"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.4.5#/plcsense.tar.gz",
+        "hash": "sha256:6c76176cdea86d0dc4a01a026c70823cec2f8bfb5214e102fc7abe5aa8b11d97"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,10 +14,9 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - feat: declarations from compiled libraries match their source (#12)",
-        "    Compiled libraries built with TwinCAT 3.1.4026 now come with their documentation and enumeration members. Their comments are stored obfuscated and their enumerations in a form that was not read, so both were missing before",
-        "    Declarations synthesized from compiled libraries, built with TwinCAT 3.1.4024 or 3.1.4026, now also keep access modifiers and ABSTRACT/FINAL, {attribute} pragmas such as qualified_only, strict, hide and monitoring, which accessors (GET/SET) a property has, initial values, VAR_INST, VAR_STAT, CONSTANT and PERSISTENT sections, AT %I* and %Q* addresses, //< documentation of variables and DUT members, union members, BIT fields, the base interfaces of an interface, VAR_IN_OUT ARRAY[*] and ANY parameters, and symbolic array bounds and string lengths such as ParameterList.MaxAxesCount",
-        "    Comments that the TwinCAT 3.1.4024 language model does not store stay missing: those of hidden declarations ({attribute 'hide'}, conditionalshow) and the continuation lines of a multi-line //< comment",
-        "    Variables of compiled libraries declared at a fixed address keep it, for example AT %IX0.3 or AT %MW10, once plcsense runs on a Pasta release whose object-graph reader decodes arrays of primitives. With an older Pasta such an address is left out, as before; incomplete addresses (AT %I*, AT %Q*) are kept either way, [b6f0a0f](https://github.com/Zeugwerk/plcsense/commit/b6f0a0fa39778a3e1384fa657c9d110a162936a9)"
+        "  - feat: plcsense asks long-term evaluators on Windows to buy a licence (#16)",
+        "    The evaluation licence keeps working without a time limit. After 30 days of evaluation, plcsense on Windows shows a small window of its own at most once a week while someone uses it from an app: the plcsense.com banner, a short thank-you with the date the evaluation started, \"Buy a licence\" (opens plcsense.com/buy) and \"Later\". A line underneath says how to uninstall plcsense for the way it was installed, for people who no longer use it",
+        "    \"Later\" and the close button work after five seconds, and \"Don't remind me for 30 days\" pauses the reminder for a month. The window stays on top but does not take the keyboard focus, and the coding agent is never asked to pass the message on",
+        "    Bought licences, Creator subscriptions and Creator trials never see it, and neither do CI runs, services, SSH sessions, macOS or Linux, [26898e6](https://github.com/Zeugwerk/plcsense/commit/26898e6144be08022efc14c94f56e52aa6a131ed)"
     ]
 }
