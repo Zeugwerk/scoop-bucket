@@ -1,11 +1,11 @@
 {
-    "version": "1.15.28",
+    "version": "1.17.1",
     "description": "Zeugwerk converter for TwinCAT PLC projects to plain Structured Text and back",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=zkplaincat&version=1.15.28#/zkplaincat.tar.gz",
-        "hash": "sha256:18c57f4dee6aedd58885f0b0da71f5930479a8e030b81e4b1e672517155ee0bf"
+        "url": "https://api.zeugwerk.dev/download?tool=zkplaincat&version=1.17.1#/zkplaincat.tar.gz",
+        "hash": "sha256:db9de42061ce0afa80e849d2a125eb5d84e7eb204ce9d6b8a228e43f837ea34a"
     }},
     "bin": "zkplaincat.exe",
     "checkver":     {
