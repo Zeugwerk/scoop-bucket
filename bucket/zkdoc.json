@@ -1,11 +1,11 @@
 {
-    "version": "1.14.3",
+    "version": "1.14.6",
     "description": "Zeugwerk documentation tool for TwinCAT PLC projects",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=zkdoc&version=1.14.3#/zkdoc.tar.gz",
-        "hash": "sha256:de6dad55b778160617df9f6c7831433f5fcd70d2364ea9822208179298c63831"
+        "url": "https://api.zeugwerk.dev/download?tool=zkdoc&version=1.14.6#/zkdoc.tar.gz",
+        "hash": "sha256:e0b50b28d16f0d6410d661779162591e0408196d4f3fa1f38502ba15c67c1d1d"
     }},
     "bin": "zkdoc.exe",
     "checkver":     {
