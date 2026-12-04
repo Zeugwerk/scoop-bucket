@@ -1,16 +1,44 @@
 {
-    "version": "1.6.1",
+    "version": "1.6.2",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.1#/plcsense.tar.gz",
-        "hash": "sha256:bf637f7220e776d2cc9a9ddf67747b464fd7dc5ad621fcdb7436e4c7c704f9fa"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.2#/plcsense.tar.gz",
+        "hash": "sha256:3b99e5eb6f475ce6b0c7337872b4482dc5954a2f37a28e922541a5c56ca774f7"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
         "url": "https://api.zeugwerk.dev/version?tool=plcsense",
         "regex": "([\\d.]+)"
     },
-    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}}
+    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
+    "notes":     [
+        "  - fix: Reading TwinCAT's interfaces no longer slows down the first call",
+        "    TwinCAT's type system, now with its TcCOM interfaces and the event logger's types, is parsed alongside the projects and libraries instead of after them. A workspace loads about as fast again as before these types were added, [bc8dfcf](https://github.com/Zeugwerk/plcsense/commit/bc8dfcf4de85455816ee5b1dce21175dc39e2cab)",
+        "  - fix: find_plc_implementations answers faster in a freshly started plcsense",
+        "    The check for types outside the build no longer loads the workspace's library list a second time; it takes the project files from the workspace already loaded. The first call in a new process is about half a second faster in ZPlatform, [a568011](https://github.com/Zeugwerk/plcsense/commit/a56801130a7dd0ff89333240e51bbc9c51b7e57d)",
+        "  - fix: get_plc_type_documentation finds a library's own Infosys page that Beckhoff's search does not return",
+        "    When neither the Infosys search nor a second search with the library's name brings up the library's own manual page, plcsense looks the type up in the library's manual in TwinCAT CoAgent's local Infosys copy, which names the page under the type's heading, and fetches that page. Without network it returns the local section. Tc2_MC2.MC_MoveVelocity now returns the Tc2_MC2 function block page, [ec8df9d](https://github.com/Zeugwerk/plcsense/commit/ec8df9d7b2bebba01485ea05173762e0badb94e6)",
+        "  - feat: find_plc_implementations says which types it left out because TwinCAT does not compile them",
+        "    A type in a file excluded from the build, or in a source file the .plcproj does not list, is not an implementation, but an agent that finds it on disk would count it. When such a type names the base after EXTENDS or IMPLEMENTS, the result's message now lists it with the reason and the file, for example PlcOpenParametrizeDriveSequence (not in the .plcproj) for ZCore.Sequence in ZPlatform, [a4fe74c](https://github.com/Zeugwerk/plcsense/commit/a4fe74c97bc5d8fbef9e98623440a5ea4df66fc0)",
+        "  - fix: search_plc_types reports a library type's owner in plcName, like the other tools",
+        "    For a type from a referenced library, plcName is now the library (or the in-solution project that provides it), as resolve_plc_symbol, find_plc_references and find_plc_implementations already report it. The projects that reference the library are listed in referencedByProjects; before, plcName named the first of them, [74d1d82](https://github.com/Zeugwerk/plcsense/commit/74d1d82d2a694ac9abac6dfedbbd2907ca8ec2de)",
+        "  - feat: Library results name the archive they were read from and its version",
+        "    list_plc_libraries shows each located library's archivePath and resolvedVersion, the version a * reference actually resolved to, taken from the managed-library repository folder or the file name. resolve_plc_symbol and read_plc_source add libraryVersion and libraryArchive to a type read from a library archive, so it is clear which of several installed versions answered, for example ZPlatform 1.9.0.1 for a project that references it while the source checkout has moved on, [e43f894](https://github.com/Zeugwerk/plcsense/commit/e43f894909fc30ab5793e88de7819144b54cf629)",
+        "  - feat: find_plc_references names the method or property each use sits in",
+        "    Each reference carries containingMember next to containingType, for example Connect for a local of FB_TcRemoteEventLogger.Connect, and the text form reads in FB_TcRemoteEventLogger.Connect, [513a9ad](https://github.com/Zeugwerk/plcsense/commit/513a9adfc40738e58c30203520c1656edfc2c4d9)",
+        "  - fix: Documentation lookups no longer write their page cache into the workspace",
+        "    Infosys and Confluence pages are cached in the user profile, %LOCALAPPDATA%\\Zeugwerk\\plcsense\\cache (~/.local/share/Zeugwerk/plcsense/cache on Linux), so get_plc_type_documentation and read_documentation_page leave the repository untouched, and a page fetched for one workspace is reused in the next. The cache_path setting still chooses another folder, and the environment variable PLCSENSE_CACHE_DIR replaces the default one",
+        "    Pages cached in .Zeugwerk/plcsense/cache before are no longer read; that folder can be deleted, [68ba988](https://github.com/Zeugwerk/plcsense/commit/68ba98828ea994063ae77c950ea0e706bd40fcd7)",
+        "  - fix: The note on a type of TwinCAT's type system names the file it was read from",
+        "    Types and interfaces from TcEventLogger.tmc now say so instead of naming TcBaseTypes.tmc, and an interface's note adds that parameters TwinCAT marks Const are shown without that flag, [af2b7c7](https://github.com/Zeugwerk/plcsense/commit/af2b7c78c4c760e4be2d6e0d0d17f357ef5df666)",
+        "  - fix: plcsense resolves names in and through libraries as TwinCAT does, and knows TwinCAT's event logger interfaces",
+        "    Each library's own references, read from its archive, now take part in name resolution. Tc2_System.TON resolves to Tc2_Standard.TON, and resolve_plc_symbol and read_plc_source say how they got there; find_plc_implementations and find_plc_references agree with it. A project's own TON no longer collects the TON uses inside Beckhoff libraries",
+        "    find_plc_references lists an alias declaration as a use of the type it is declared as, so a query for AMSNETID also finds Tc2_System's T_AmsNetIdArr",
+        "    TwinCAT's TcCOM interfaces resolve: those of TcBaseTypes.tmc, and those of TcEventLogger.tmc, TcNcBaseTypes.tmc and TcDriveBaseTypes.tmc, which are now read from the same folder (ITcRemoteEventLogger, ITcListenerContext). Their parameters count as uses, and search_plc_types lists them with kind interface, [84206a6](https://github.com/Zeugwerk/plcsense/commit/84206a6853d6bebadf388cdd4c6839ab0d15d911)",
+        "  - fix: get_plc_type_documentation no longer answers with the page of another type of the same name",
+        "    A library-qualified name such as Tc2_Standard.TON only matches that exact name on a documentation site, so it no longer returns a project's own TON page from that project's doc site",
+        "    When Beckhoff's Infosys search does not bring up the library's own manual page, plcsense searches again with the library's name, which finds Tc2_System's ADSREAD page. A page of the same title from another product, such as the TwinCAT CNC manual's MC_MoveVelocity NC command for Tc2_MC2.MC_MoveVelocity, is no longer returned as the library's documentation, [7bc0757](https://github.com/Zeugwerk/plcsense/commit/7bc0757438d0b28a1293ab6f194d70408a21f131)"
+    ]
 }
