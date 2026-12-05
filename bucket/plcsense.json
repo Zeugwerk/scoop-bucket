@@ -1,11 +1,11 @@
 {
-    "version": "1.6.3",
+    "version": "1.6.4",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.3#/plcsense.tar.gz",
-        "hash": "sha256:70be827a3b0f5afa7136de39630ffda4d020d9c4b8f7a1bad322831e42003e43"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.4#/plcsense.tar.gz",
+        "hash": "sha256:f7e14cfe5de483ce62b4abece60c1f728fdec444ef27962e26e9cfcc2507d364"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,13 +14,13 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: list_plc_libraries says that TwinCAT generates Tc3_GlobalTypes instead of calling it missing",
-        "    Tc3_GlobalTypes has no file: TwinCAT generates it when it builds the project, and libraries such as Tc3_Mc3Base reference it. When the project's newest compile record (_CompileInfo) shows that its build linked it, list_plc_libraries now reports it as generated (resolutionStatus \"generated\") and says once that its TwinCAT types resolve from the installed TwinCAT's type system",
-        "    A project that was never built on the machine has no compile record and still lists Tc3_GlobalTypes as missing, an optional system library, [dd93a78](https://github.com/Zeugwerk/plcsense/commit/dd93a78cc50c1e8006af65ad8a03df7c0fa99999)",
-        "  - fix: a slow license check at startup no longer refuses every tool call of the session",
-        "    When the license check at startup took longer than 8 seconds (a slow answer from the license server or a slow device fingerprint on a busy machine), plcsense answered every tool call with \"no valid license\" until the next daily check",
-        "    While the license is not valid, a later tool call now asks again: 5 seconds after the failed check, then at doubling gaps up to 5 minutes. A startup check that is still running is waited for, not started a second time, [6afef78](https://github.com/Zeugwerk/plcsense/commit/6afef78a294ad95ea553b30fbaa8bde95ab16d2c)",
-        "  - fix: plcsense follows a switch of the solution open in TwinCAT XAE on time, also on a virtual machine",
-        "    Under TwinCAT CoAgent plcsense asks XAE which solution is open, at most every 2 seconds. That window was timed with the wall clock, which the time sync of a virtual machine sets back now and then, so plcsense could keep answering from the previous solution for longer after a switch. The window is now timed with a monotonic clock, [e0c5d8b](https://github.com/Zeugwerk/plcsense/commit/e0c5d8be2ea8327878e6270ff06ff22a3e406322)"
+        "  - fix: a type from TwinCAT's own type system names the TMC file it was read from",
+        "    read_plc_source, resolve_plc_symbol and get_plc_type_documentation name the file a type such as AMSNETID or ITcRemoteEventLogger comes from by its full path, so the TwinCAT build is visible when several are installed",
+        "    Only the base types of TcBaseTypes.tmc are described as used without a library reference; the event logger's interfaces are not, since the libraries that use them carry their own copy, [b9ab5ec](https://github.com/Zeugwerk/plcsense/commit/b9ab5ecd12fb5b513f174bc226cf961f231376fb)",
+        "  - fix: list_plc_libraries follows a placeholder the way TwinCAT resolves it instead of listing it as missing",
+        "    CODESYS' StringUtils references its Standard library as a placeholder, which TwinCAT's library profile (the file profile at the root of the library repository) resolves to Tc2_Standard. plcsense followed the placeholder's own name and listed a library Standard as missing",
+        "    It now reads the profile and follows the library it names, with the version left open. Where the project already uses that library nothing new is listed; otherwise the row names the placeholder (\"as placeholder Standard\" in the text, placeholder in JSON), [c91480a](https://github.com/Zeugwerk/plcsense/commit/c91480a4b5b6c15fa0b4c693a970517d977ad245)",
+        "  - fix: list_plc_libraries' description lists the generated status",
+        "    The tool description named the values solution-local, resolved, unrecoverable and missing; it now names generated too, the status of Tc3_GlobalTypes when TwinCAT generated it for the project's build, [ecabe3a](https://github.com/Zeugwerk/plcsense/commit/ecabe3a02e501f06152fac68d2eec4d750015b8c)"
     ]
 }
