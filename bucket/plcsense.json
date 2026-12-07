@@ -1,11 +1,11 @@
 {
-    "version": "1.6.4",
+    "version": "1.6.5",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.4#/plcsense.tar.gz",
-        "hash": "sha256:f7e14cfe5de483ce62b4abece60c1f728fdec444ef27962e26e9cfcc2507d364"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.5#/plcsense.tar.gz",
+        "hash": "sha256:48bcc50117d8e54f5fdd3616089067d17eecf80a1a809d9acb4fb1ece7dee371"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,13 +14,13 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: a type from TwinCAT's own type system names the TMC file it was read from",
-        "    read_plc_source, resolve_plc_symbol and get_plc_type_documentation name the file a type such as AMSNETID or ITcRemoteEventLogger comes from by its full path, so the TwinCAT build is visible when several are installed",
-        "    Only the base types of TcBaseTypes.tmc are described as used without a library reference; the event logger's interfaces are not, since the libraries that use them carry their own copy, [b9ab5ec](https://github.com/Zeugwerk/plcsense/commit/b9ab5ecd12fb5b513f174bc226cf961f231376fb)",
-        "  - fix: list_plc_libraries follows a placeholder the way TwinCAT resolves it instead of listing it as missing",
-        "    CODESYS' StringUtils references its Standard library as a placeholder, which TwinCAT's library profile (the file profile at the root of the library repository) resolves to Tc2_Standard. plcsense followed the placeholder's own name and listed a library Standard as missing",
-        "    It now reads the profile and follows the library it names, with the version left open. Where the project already uses that library nothing new is listed; otherwise the row names the placeholder (\"as placeholder Standard\" in the text, placeholder in JSON), [c91480a](https://github.com/Zeugwerk/plcsense/commit/c91480a4b5b6c15fa0b4c693a970517d977ad245)",
-        "  - fix: list_plc_libraries' description lists the generated status",
-        "    The tool description named the values solution-local, resolved, unrecoverable and missing; it now names generated too, the status of Tc3_GlobalTypes when TwinCAT generated it for the project's build, [ecabe3a](https://github.com/Zeugwerk/plcsense/commit/ecabe3a02e501f06152fac68d2eec4d750015b8c)"
+        "  - fix: plcsense says when a referenced library, or the version a project pins, is not installed",
+        "    A pinned library version that is not installed is no longer reported as resolved. list_plc_libraries gives it the new status substituted and names the version plcsense reads instead (resolvedVersion; the text row reads \"substituted → 1.6.0.32\"), and resolve_plc_symbol and read_plc_source name the pinned version in libraryVersionAsked. plcsense now reads the nearest installed version (the same major and minor version first, the next higher before the next lower) instead of the newest one, and compares versions as versions, so 1.10 is newer than 1.9",
+        "    A type of a referenced library that is not installed returns NotFound with a message naming the library, the version each project asks for and that no archive was found, instead of a bare NotFound. A name without a namespace that is not found lists the referenced libraries that could not be searched",
+        "    resolve_plc_symbol lists the bases and interfaces it cannot read in inheritance.unreadable and says that the base chain may go further than listed",
+        "    search_plc_types says which referenced libraries are not installed and could not be searched, both when restricted to such a library and on every unfiltered search",
+        "    The library card of resolve_plc_symbol carries resolvedVersion and, when the referencing projects pin different versions, versionsByProject; plc_name narrows the card to that project's reference. For a library that is not installed, its message says that its types cannot be read, [cb69582](https://github.com/Zeugwerk/plcsense/commit/cb69582db014a220f1a3a8a407878f104117935c)",
+        "  - fix: get_plc_type_documentation finds Beckhoff libraries documented in a TwinCAT function manual",
+        "    The Infosys lookup accepted only a library's own tcplclib manual, so types of libraries that Beckhoff documents in a TwinCAT function manual got no page, for example Tc3_MTP.FB_MTP_ServiceControl, which the TF8400 MTP Runtime manual documents. A page of a TF manual whose folder carries the library's name now counts as the library's manual, in Infosys search results and in TwinCAT CoAgent's local Infosys copy, [7c0f63f](https://github.com/Zeugwerk/plcsense/commit/7c0f63f895b3f449b9adde18ccb14eb1377fbeee)"
     ]
 }
