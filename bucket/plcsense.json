@@ -1,11 +1,11 @@
 {
-    "version": "1.6.9",
+    "version": "1.6.10",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.9#/plcsense.tar.gz",
-        "hash": "sha256:6a95f194cd465bc3278f2d79cbaab4093eee338dae0e94866bba900dac10f6c0"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.10#/plcsense.tar.gz",
+        "hash": "sha256:4138ee684a639c1c190b0264fc004773cbd8f8e1d358864f27f7fed5f3094e97"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,7 +14,17 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: plcsense no longer says \"no valid license\" when it could not check the license",
-        "    When the license server did not answer in time or could not be reached, a tool call on an activated device answered \"plcsense: no valid license. Run 'plcsense license activate <key>'\", so agents told people to activate a license they already have. Such a call now says that the license of this device could not be checked yet, gives the reason, and asks to retry in a few seconds; plcsense checks again by itself, and 'plcsense license status' shows why if it persists. A device without activation, or with a license that is not valid, still gets the activation message, now with the reason the license server gave. The same applies to plcsense tool, [73135ef](https://github.com/Zeugwerk/plcsense/commit/73135ef3ae04d52fbefae586ca6ceac873168d6e)"
+        "  - fix: validate_plc_project lets SUPER^.FB_init leave out an input with a structured default",
+        "    An FB_init input with a structured default, such as buf : ST_Buf := (Value := 1), counted as an input without a default: validate_plc_project reported a SUPER^.FB_init call that leaves it out as incomplete, and a declaration without constructor arguments missed the note that a default does not make the input optional there. Structured and array defaults now count like simple ones. read_plc_source's variable index of a GVL takes the same information from the parser for hasInitialValue, [4ece145](https://github.com/Zeugwerk/plcsense/commit/4ece14580827d151cd3c4bd911beb9cefcf6bee1)",
+        "  - fix: plcsense no longer looks for projects and libraries again after an edit to a source file",
+        "    The list of projects, their library references and the project table of contents are kept when a .TcPOU, .TcDUT or .TcGVL file changes but still declares the same object of the same kind. When the object's name or kind changes, only that entry of the table of contents is replaced. An edit in a library project that other projects of the solution reference, and any change to a project, solution, library or config file, still loads them again. resolve_plc_symbol, list_plc_project and list_plc_libraries answer the first call after an edit faster, [629ae2b](https://github.com/Zeugwerk/plcsense/commit/629ae2b0cbff2365f905e2bff88f58a5f92bf2b7)",
+        "  - fix: plcsense answers faster after an edit, it reparses only the changed source file",
+        "    When a .TcPOU, .TcDUT or .TcGVL file changes between tool calls, plcsense now reparses that file alone and binds its solution's model again, instead of reparsing every project of the workspace. Other solutions of the workspace keep their model. A file saved again with the same content is not reparsed at all",
+        "    The whole workspace is still loaded again when a .plcproj, .tsproj, .sln or .TcTTO file, a library archive or plcsense's config changes, and when a source file is added, removed or renamed",
+        "    A tool call that is still running keeps answering from the model it started with; the next call sees the edit. This also holds when the solution open in TwinCAT XAE changes: switching back to a solution that was edited in the meantime answers from the edited files, [2f4cbb2](https://github.com/Zeugwerk/plcsense/commit/2f4cbb258b4268df6ee14bdb57bee1dd1817ec77)",
+        "  - fix: search_plc_types gives the file of an in-solution library's type when the search is filtered",
+        "    A type of a library that is a project in the same solution came back without relativePath, and without its kind under a plc_name filter, when the search named the library (library_name) or a PLC that references it (plc_name); the unfiltered search had both. The hit now has the providing project's file and kind either way, [a448ed6](https://github.com/Zeugwerk/plcsense/commit/a448ed6ac6deeb47204ceb0fa6f2b89baea48da8)",
+        "  - fix: read_plc_source's variable index of a GVL keeps generic arguments and counts structured initializers",
+        "    The concise variable index that read_plc_source returns for a global variable list gave an instance of a generic function block without its arguments (FB_MTP_Service_04_01 instead of FB_MTP_Service_04_01<1, 1, 18, 1>) and reported hasInitialValue false for variables initialized with a structure or an array, such as the service instances that MTP Engineering generates with := (TagName := …). The type now carries its generic arguments, and hasInitialValue is true for structured and array initializers; arguments to FB_init do not count as one, [f75a350](https://github.com/Zeugwerk/plcsense/commit/f75a350098dd78c47cf77673c612938afce7eb20)"
     ]
 }
