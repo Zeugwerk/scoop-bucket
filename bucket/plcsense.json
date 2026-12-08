@@ -1,11 +1,11 @@
 {
-    "version": "1.6.6",
+    "version": "1.6.7",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.6#/plcsense.tar.gz",
-        "hash": "sha256:d9bc300ec45c52330625cb48110aac87757a8cf2ded9c8571c24b403e6ea7cba"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.7#/plcsense.tar.gz",
+        "hash": "sha256:b7b3c0c6a79fa84a3dd1031474e68f0e2d39424364e43f6ba12e847a6efd1911"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,11 +14,13 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: library results say when a project builds against another version than the archive read",
-        "    A solution's model reads one archive per library, from the first project that references it, while TwinCAT builds each project against its own reference. resolve_plc_symbol and read_plc_source with plc_name now compare the archive read with that project's reference: when it asks for another version, libraryVersionAsked names it and the message says which version the project builds against and whose archive the answer comes from (text label \"ZCore 1.6.0.28 (asked: 1.6.0.31)\"). Without plc_name, the message says when the referencing projects build against different versions of the library. A pinned version that is not installed is reported the same way as before, [d14893d](https://github.com/Zeugwerk/plcsense/commit/d14893d189c844e54e6578ac6b6127f2d9493bd6)",
-        "  - fix: resolve_plc_symbol says which base each ancestor of an interface with several bases comes through",
-        "    For an interface that extends several interfaces, baseChain lists every ancestor interface in one walk, which reads like a single chain. resolve_plc_symbol now adds inheritance.ancestorsByBase: each direct base with the ancestors it brings in, nearest first, and an empty list for a base that extends nothing or cannot be read. For example, I_MTP_AnaView_Zeugwerk EXTENDS Tc3_MTP.I_MTP_AnaView, I_MTP_Object_Zeugwerk shows that I_MTP_DataAssembly comes through I_MTP_Object_Zeugwerk, [6783390](https://github.com/Zeugwerk/plcsense/commit/678339051fb6cd13a42cb94c7f1e4f9bb8ebc73e)",
-        "  - fix: list_plc_project answers a large multi-project solution with counts per project first",
-        "    Without plc_name, list_plc_project on a solution of several PLC projects whose full listing would exceed 60,000 characters now returns counts instead (summarized: true): per project its kind, version, namespace, items per kind, how many libraries it references and pulls in through them, and which of them are not installed or not installed in the pinned version. The message names the size of the full listing and points at plc_name for one project's items. A four-project MTP solution listed 677 items in about 151,000 characters, which clients spill to a file; its summary is about 2,600. Smaller workspaces, and every call with plc_name, are listed in full as before, [641fd7e](https://github.com/Zeugwerk/plcsense/commit/641fd7e735a814659a016090ea3271d49d9b99a5)"
+        "  - fix: a running plcsense MCP server says plcsense was updated instead of failing tool calls",
+        "    When plcsense is updated (automatically, by plcsense update or by the installer) while an app has the plcsense MCP server running, that server can no longer load its own code. Its tool calls failed with an empty FileNotFoundException, or claimed there was no valid licence, and told the agent to retry. Every such tool call now answers that plcsense was updated and that the MCP server has to be restarted: reconnect plcsense in the app (Claude Code: /mcp) or restart the app, [7de780c](https://github.com/Zeugwerk/plcsense/commit/7de780c6842bff06d28acee8cd69ec23e3e9fff5)",
+        "  - fix: list_plc_libraries and the library card say which archive a library's types are read from",
+        "    A solution's model reads one archive per library, from the first project that references it. A library row of another project, and the library card, now carry modelReadsVersion and modelReadsFrom when that archive is not the row's own, and the text row reads \"types read from 1.6.0.28 (referenced by ZeugwerkComponents)\". Before, list_plc_libraries for Beladen in an MTP solution said ZCore was read from 1.6.0.32 while every ZCore type came from ZComponents' 1.6.0.28",
+        "    A substituted row now says whether the version read is newer or older than the pinned one (substitution: newer or older; text \"substituted → 3.6.5.0 (older)\"), and the card's message no longer says the substitute is the version types are read from",
+        "    search_plc_types gives a type of an in-solution library the same library and referencedByProjects fields whether or not library_name is set, and its kind note says that names-only archive hits have no kind field, [497db90](https://github.com/Zeugwerk/plcsense/commit/497db90ca84eb6daaa57a8997bb155c6786ec2b6)",
+        "  - fix: search_plc_types matches a pattern against the type name, not the library namespace",
+        "    A fragment or glob was also matched against the qualified name, so search_plc_types \"*Application*\" with library_name=ZApplication returned every ZApplication type (ZApplication.ActuatorBridge contains \"Application\"). The qualified name now only counts when the search phrase itself contains a dot, as in ZCore.Z*, [e299b4d](https://github.com/Zeugwerk/plcsense/commit/e299b4d51c96031f293cb4b35a019f8345232b6f)"
     ]
 }
