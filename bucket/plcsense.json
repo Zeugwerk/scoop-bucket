@@ -1,11 +1,11 @@
 {
-    "version": "1.6.8",
+    "version": "1.6.9",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.8#/plcsense.tar.gz",
-        "hash": "sha256:bed217ad5b75559315ba03a590c98f48e8a31f95dcb5e5cfcb8e1e3848649a16"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.9#/plcsense.tar.gz",
+        "hash": "sha256:6a95f194cd465bc3278f2d79cbaab4093eee338dae0e94866bba900dac10f6c0"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,32 +14,7 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: plcsense no longer reads and decodes every source file a second time after loading a project",
-        "    After a project was parsed, the first find_plc_references, validate_plc_project, get_plc_diagnostics or read_plc_source that touched a file read its TwinCAT XML from disk and decoded it again. plcsense now keeps the text and position map from the parse, so the first find_plc_references on a project of about 460 TwinCAT files answers 0.3 to 0.7 s sooner. Answers are unchanged",
-        "    An edit to any source file between tool calls still reloads the project, and each solution opened in TwinCAT XAE keeps its own text, so plcsense never answers from text that is out of date. Memory use right after loading grows by about 6 MB for 225 files and 12 MB for 460 files; plcsense used that much before as well once the first reference search or validation had run, [dbfe5ef](https://github.com/Zeugwerk/plcsense/commit/dbfe5ef5adc6aad4ee775a1ca65af556bf157092)",
-        "  - fix: plcsense reads libraries from the library repository before a project's _Libraries folder",
-        "    When a library version is installed in the library repository (Managed Libraries) and a project's _Libraries folder holds a copy of it, plcsense now reads the repository's archive. TwinCAT installs libraries into the repository and only copies them into _Libraries when the project is built, often as the compiled archive alone (*.compiled-library-ge33), so plcsense returned types and their members as signatures only, without implementations, although the source .library was installed. A version that is only in _Libraries is still read from there before any other version, [3466174](https://github.com/Zeugwerk/plcsense/commit/34661741736f92a83c9fd1f2c46b420f659cfb95)",
-        "  - fix: a running plcsense MCP server keeps working after plcsense is updated",
-        "    The MCP server now loads all of its code when it starts (in the background, about 0.1 s and a few MB), so an update installed while an app is running plcsense no longer breaks that server: it carries on with the version it started with, and the app picks up the new one on its next start (Claude Code: /mcp reconnects plcsense). Before, its tool calls, report_plcsense_feedback among them, failed with an empty FileNotFoundException or claimed there was no valid licence. Should an update land in the first moment after start, tool calls answer that plcsense was updated and the server has to be restarted, [c13f9f4](https://github.com/Zeugwerk/plcsense/commit/c13f9f4aae2d950429f198bf2b3178db5d9c4756)",
-        "  - feat: plcsense resolves, reads and finds the ACTIONs of function blocks and programs",
-        "    resolve_plc_symbol answers `FB_Axis#A_Reset` with kind Action, read_plc_source shows the action's body at its place in the .TcPOU and lists actions among a type's members, and find_plc_references lists the calls to an action (`axis.A_Reset()`, and `A_Reset()` inside the function block or a derived one). Before, these queries did not find actions, and uses inside an action body were attributed to the function block body or to the method before the action",
-        "    Compiled libraries list the actions of their function blocks and programs as actions. Before, the actions of a library saved by TwinCAT 3.1.4026 were missing, and those of older libraries were listed as methods",
-        "    Calls to an action of a library function block no longer count as direct uses of the library's type in the checks LibraryNotDirectlyReferenced and QualifiedOnlyLibraryAccess, [88b9547](https://github.com/Zeugwerk/plcsense/commit/88b9547d5906688262761822b999ca7fd9dd1180)",
-        "  - feat: read_plc_source shows the value a PLC project gives a library parameter",
-        "    For a library's parameter list, the variable index of read_plc_source gives each constant's defaultValue (the library's default) and projectValues, the PLC projects that set their own value in their reference to the library (`<Parameters>` of the .plcproj), with that value. Parameter lists of compiled libraries are recognised too, [5a10a2a](https://github.com/Zeugwerk/plcsense/commit/5a10a2aa8745fe263c84b1ec590dd9a50ecfb524)",
-        "  - feat: compiled libraries keep the access modifiers of property accessors",
-        "    A property whose GET or SET has its own access modifier, for example a PROTECTED SET, shows it when read from a compiled library: read_plc_source writes `SET PROTECTED`, and the model has it as GetterModifiers or SetterModifiers. Before, a property PROTECTED with a PUBLIC GET came out with no modifier at all, [2575c8f](https://github.com/Zeugwerk/plcsense/commit/2575c8fba43606e33aff243566c266412d9b50ad)",
-        "  - feat: compiled libraries keep the FB_init arguments of function block instances",
-        "    A function block instance declared with FB_init arguments, for example `_impl : Impl(0, 0);` or `_logger : Logger(Diagnostics, freeze := FALSE);`, keeps them when read from a compiled library: read_plc_source shows them in the declaration, and the model has them as InitArguments, as one read from source does. This works for libraries saved by TwinCAT 3.1.4024 and 3.1.4026, [e5543db](https://github.com/Zeugwerk/plcsense/commit/e5543dbc9689087af81926be336e644e98e05b66)",
-        "  - fix: compiled libraries of TwinCAT 3.1.4024 no longer show the attribute old_input_assignments on function block instances",
-        "    The classical language model marks every function block instance declared with FB_init arguments with `{attribute 'old_input_assignments'}`. read_plc_source showed it on such instances of a compiled library although the source declares no such attribute; it is now left out like the other attributes the compiler generates, [1399898](https://github.com/Zeugwerk/plcsense/commit/1399898bce931e370bf93911f80a9f44e4ba016c)",
-        "  - feat: compiled libraries keep the attributes of struct fields and enumeration values",
-        "    Fields of structs and unions and values of enumerations read from a compiled library keep their attributes, for example `{attribute 'obsolete' := 'use Idle'}`, as ones read from source do, [c959ace](https://github.com/Zeugwerk/plcsense/commit/c959ace59196d7fc32d1d48e025119e2614fedf3)",
-        "  - feat: compiled libraries keep the base type of an enumeration",
-        "    An enumeration read from a compiled library has its base type (for example DINT) as UnderlyingType, as one read from source does, [fd477f0](https://github.com/Zeugwerk/plcsense/commit/fd477f020e0b45b7d936253e27003c7db56f2c44)",
-        "  - feat: read_plc_source shows the AT address of a global",
-        "    The variable index read_plc_source gives for a GVL shows the address of an `AT` declaration (for example %I* or %MW10) as address. Variables of compiled libraries keep their address too, [09a53db](https://github.com/Zeugwerk/plcsense/commit/09a53dbb08423c0eb6bc1ac6f44d42423ea11b93)",
-        "  - feat: read_plc_source marks constant, retain and persistent globals of a GVL",
-        "    The variable index read_plc_source gives for a GVL sets isConstant, isRetain and isPersistent for globals declared in VAR_GLOBAL CONSTANT, RETAIN or PERSISTENT blocks (left out when false). Globals of compiled libraries carry the same flags, [9ffd178](https://github.com/Zeugwerk/plcsense/commit/9ffd1781ca036e30cdc5317d3223914f55913bea)"
+        "  - fix: plcsense no longer says \"no valid license\" when it could not check the license",
+        "    When the license server did not answer in time or could not be reached, a tool call on an activated device answered \"plcsense: no valid license. Run 'plcsense license activate <key>'\", so agents told people to activate a license they already have. Such a call now says that the license of this device could not be checked yet, gives the reason, and asks to retry in a few seconds; plcsense checks again by itself, and 'plcsense license status' shows why if it persists. A device without activation, or with a license that is not valid, still gets the activation message, now with the reason the license server gave. The same applies to plcsense tool, [73135ef](https://github.com/Zeugwerk/plcsense/commit/73135ef3ae04d52fbefae586ca6ceac873168d6e)"
     ]
 }
