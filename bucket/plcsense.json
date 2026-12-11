@@ -1,11 +1,11 @@
 {
-    "version": "1.6.14",
+    "version": "1.6.15",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.14#/plcsense.tar.gz",
-        "hash": "sha256:b22de373a0d071c008dc1a2328a975d654a635eb68b138080c06be53d5401d1d"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.15#/plcsense.tar.gz",
+        "hash": "sha256:cb82030aab9045f4f839438c95407bc8239af9c135d3d23a2a72599bd2c331b6"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,9 +14,7 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - feat: read_plc_source shows short initializers in the variable index of a GVL and of section=members",
-        "    The variable index that read_plc_source gives for a Global Variable List, and for a POU with section=members, now shows an initializer of up to 60 characters as written, on one line: a string, a number, a boolean, an enumeration value, a constant or a short structure or array aggregate, for example `sLine : STRING := 'Line A'` or `Origin : ST_Point := (x := 1, y := 2)`. Before, every initializer was only marked `:= …`, so reading a value meant reading the declaration text or the file",
-        "    A longer structure or array aggregate shows the leading elements that fit, then `…`. An element that only sets a string to the variable's own name is left out, so an instance that TwinCAT MTP Engineering generates shows its TagDescription: `Service_01 : FB_MTP_Service_01<1,1,4,1> := (TagDescription := '01 Fill tank', …)`",
-        "    Any other initializer, such as a long string or a reference (REF=), stays marked `:= …`, and section=declaration still gives the complete declaration. The answer's message says when initializers are left out or cut. In the JSON answer each variable carries the shown text in the new field `initialValue`; `hasInitialValue` still says whether there is an initializer at all, [7a90015](https://github.com/Zeugwerk/plcsense/commit/7a9001538cf9294ffaeac89a907d49fddfade676)"
+        "  - fix: list_plc_project names the version a project pins when that version is not installed",
+        "    A library whose pinned version is not installed is read from the nearest installed version, and list_plc_project gave only that version: Beladen's `ZCore 1.6.0.32` did not say that Beladen pins 1.6.0.31. The project's library list now writes such a library as `ZCore 1.6.0.32 (asks 1.6.0.31)`, as list_plc_libraries does, with one line saying what `X (asks Y)` means. A reference that asks for any version, and a library pulled in through another, keep their short form, [1318ba1](https://github.com/Zeugwerk/plcsense/commit/1318ba1ffa09b09cdf96d3bea158cde6df740f8e)"
     ]
 }
