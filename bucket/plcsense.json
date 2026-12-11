@@ -1,20 +1,16 @@
 {
-    "version": "1.7.6",
+    "version": "1.7.7",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.6#/plcsense.tar.gz",
-        "hash": "sha256:41d3fe2d3243bd5f6c675a035053c9ef4147b21d35fa3c92730240b89c810e25"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.7#/plcsense.tar.gz",
+        "hash": "sha256:7275d93b7fee709f11c81d29265eab77161cb1a9e0a393ec4b2b120101b39a95"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
         "url": "https://api.zeugwerk.dev/version?tool=plcsense",
         "regex": "([\\d.]+)"
     },
-    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
-    "notes":     [
-        "  - fix: list_plc_project names the version a project pins when that version is not installed",
-        "    A library whose pinned version is not installed is read from the nearest installed version, and list_plc_project gave only that version: Beladen's `ZCore 1.6.0.32` did not say that Beladen pins 1.6.0.31. The project's library list now writes such a library as `ZCore 1.6.0.32 (asks 1.6.0.31)`, as list_plc_libraries does, with one line saying what `X (asks Y)` means. A reference that asks for any version, and a library pulled in through another, keep their short form, [80bff02](https://github.com/Zeugwerk/plcsense/commit/80bff02c64407956810ae28b37144fa87ed5703b)"
-    ]
+    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}}
 }
