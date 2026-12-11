@@ -1,11 +1,11 @@
 {
-    "version": "1.7.5",
+    "version": "1.7.6",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.5#/plcsense.tar.gz",
-        "hash": "sha256:8f037873b47eec5b6dc624d3dbaff104e2dad0bc0761977edb21ba481511ac6f"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.6#/plcsense.tar.gz",
+        "hash": "sha256:41d3fe2d3243bd5f6c675a035053c9ef4147b21d35fa3c92730240b89c810e25"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,16 +14,7 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - feat: read_plc_source shows short initializers in the variable index of a GVL and of section=members",
-        "    The variable index that read_plc_source gives for a Global Variable List, and for a POU with section=members, now shows an initializer of up to 60 characters as written, on one line: a string, a number, a boolean, an enumeration value, a constant or a short structure or array aggregate, for example `sLine : STRING := 'Line A'` or `Origin : ST_Point := (x := 1, y := 2)`. Before, every initializer was only marked `:= …`, so reading a value meant reading the declaration text or the file",
-        "    A longer structure or array aggregate shows the leading elements that fit, then `…`. An element that only sets a string to the variable's own name is left out, so an instance that TwinCAT MTP Engineering generates shows its TagDescription: `Service_01 : FB_MTP_Service_01<1,1,4,1> := (TagDescription := '01 Fill tank', …)`",
-        "    Any other initializer, such as a long string or a reference (REF=), stays marked `:= …`, and section=declaration still gives the complete declaration. The answer's message says when initializers are left out or cut. In the JSON answer each variable carries the shown text in the new field `initialValue`; `hasInitialValue` still says whether there is an initializer at all, [f85c673](https://github.com/Zeugwerk/plcsense/commit/f85c6734efdcb827591edeacdebdfb4e97dcc597)",
-        "  - fix: resolve_plc_symbol lists the interfaces that a function block's interfaces extend",
-        "    resolve_plc_symbol on a function block gives inheritance.interfaceExtends: each interface the function block or one of its ancestors implements, and each interface those extend in turn, with the interfaces its EXTENDS clause names. Every interface a function block has is now listed with where it comes from, so FB_MTP_Service_11, whose base implements I_MTP_ServiceControl_Zeugwerk, also shows that this interface extends Tc3_MTP.I_MTP_ServiceControl and I_MTP_Object_Zeugwerk, which extends Tc3_MTP.I_MTP_DataAssembly. Before, finding them took a resolve per interface",
-        "    inheritance.unreadable also lists the interfaces of a library that is not installed or unrecoverable, each once, and the message names them: their own bases are unknown",
-        "    inheritance.ancestorInterfaces lists each interface once: an interface the function block itself or a nearer ancestor implements is not repeated under a further ancestor, [fc3fef8](https://github.com/Zeugwerk/plcsense/commit/fc3fef847eb87d27e03f6eb1cc624f8d400ded1f)",
-        "  - fix: list_plc_libraries and list_plc_project give only the version asked for a library that is not installed",
-        "    A library with no version installed was listed as `Tc3_MTP 5.3.1.0 · missing`, under a legend that says the version after a name is the archive its types are read from, although nothing is read for it. list_plc_libraries now writes `Tc3_MTP asks 5.3.1.0 · missing`, or `asks * · missing` for a reference that asks for any version, and one legend line says that no version of the library is installed, so none of its types are read",
-        "    list_plc_project writes such a library as `Tc3_MTP asks 5.3.1.0` in a project's library list, with the same explanation, [b1a85f1](https://github.com/Zeugwerk/plcsense/commit/b1a85f1d67bd88eed58da7fbae23e87e3a84c4df)"
+        "  - fix: list_plc_project names the version a project pins when that version is not installed",
+        "    A library whose pinned version is not installed is read from the nearest installed version, and list_plc_project gave only that version: Beladen's `ZCore 1.6.0.32` did not say that Beladen pins 1.6.0.31. The project's library list now writes such a library as `ZCore 1.6.0.32 (asks 1.6.0.31)`, as list_plc_libraries does, with one line saying what `X (asks Y)` means. A reference that asks for any version, and a library pulled in through another, keep their short form, [80bff02](https://github.com/Zeugwerk/plcsense/commit/80bff02c64407956810ae28b37144fa87ed5703b)"
     ]
 }
