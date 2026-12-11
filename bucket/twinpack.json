@@ -1,11 +1,11 @@
 {
-    "version": "1.9.41",
+    "version": "1.9.42",
     "description": "Twinpack package manager for TwinCAT PLC libraries",
     "homepage": "https://zeugwerk.dev",
     "license": "GPLv3",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=twinpack&version=1.9.41#/twinpack.tar.gz",
-        "hash": "sha256:03f07c6c9becf3284477e46e5f869bb6b635e6a3121d0837a6aff28711a66038"
+        "url": "https://api.zeugwerk.dev/download?tool=twinpack&version=1.9.42#/twinpack.tar.gz",
+        "hash": "sha256:d2661504594beb17b7ed8e912f78a6bbf28c3cd7e39419bb6853c6225119122b"
     }},
     "bin": "twinpack.exe",
     "checkver":     {
