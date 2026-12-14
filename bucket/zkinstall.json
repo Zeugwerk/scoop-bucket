@@ -1,11 +1,11 @@
 {
-    "version": "1.17.10",
+    "version": "1.17.11",
     "description": "Zeugwerk installer tool for TwinCAT PLC projects",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=zkinstall&version=1.17.10#/zkinstall.tar.gz",
-        "hash": "sha256:10c1d220274ad1ef8cadb0a1fe858419805fb98c53fd772be69ee4e18597131e"
+        "url": "https://api.zeugwerk.dev/download?tool=zkinstall&version=1.17.11#/zkinstall.tar.gz",
+        "hash": "sha256:6ff7fe4fa78364fa2a139fcbf8c5c39b389d9f1aa6189e15988b25648c87f569"
     }},
     "bin": "zkinstall.exe",
     "checkver":     {
