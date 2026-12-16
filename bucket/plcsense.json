@@ -1,16 +1,22 @@
 {
-    "version": "1.7.13",
+    "version": "1.7.14",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.13#/plcsense.tar.gz",
-        "hash": "sha256:db261a121fbb13d61bfdcd1d2bf825bc047b660d47dfa8259c14abc0aa1c4f26"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.14#/plcsense.tar.gz",
+        "hash": "sha256:0eb1b880cfac16d2573ed0a674cec8984287c011ce2cfef62646bf8f7c61d0e4"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
         "url": "https://api.zeugwerk.dev/version?tool=plcsense",
         "regex": "([\\d.]+)"
     },
-    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}}
+    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
+    "notes":     [
+        "  - doc: plcsense tells agents which folder to compile in with zkmake",
+        "    plcsense's instructions to agents now say to compile with zkmake once per changed module before each commit, with --root at the nearest .Zeugwerk/config.json above the change, not at the root of a monorepo, which builds every module. The zkmake skill says the same, [51f1fd8](https://github.com/Zeugwerk/plcsense/commit/51f1fd80ad534930240cb884553f0fb06ce792c1)",
+        "  - doc: ACCEPTANCE.md describes plcsense's text-only MCP answers",
+        "    ACCEPTANCE.md now says that plcsense answers MCP clients with text only, without a structuredContent copy of the result, since plcsense 1.6.11 and 1.7.4. It gives the reason: Claude Code showed agents only that JSON copy instead of the text. It also says that plcsense tool prints the result as JSON. The entries for list_documentation_pages, the section advisory of get_plc_type_documentation and the readable list_plc_project, list_plc_libraries and find_plc_references answers no longer say the result is also sent as structuredContent, [28dd721](https://github.com/Zeugwerk/plcsense/commit/28dd72179e1301d8b819d21558c998b7ea6f0a9e)"
+    ]
 }
