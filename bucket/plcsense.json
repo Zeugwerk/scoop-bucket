@@ -1,11 +1,11 @@
 {
-    "version": "1.6.16",
+    "version": "1.6.17",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.16#/plcsense.tar.gz",
-        "hash": "sha256:0c4550b0d87d79ad943b68a0114eeb566ec2fad607d2840c5660f8025cb216f7"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.17#/plcsense.tar.gz",
+        "hash": "sha256:71f7184631639540b0ab89e2bb971641494976de62b5ddb139143fd598b1f2d2"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
