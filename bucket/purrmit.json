@@ -1,11 +1,11 @@
 {
-    "version": "1.17.17",
+    "version": "1.17.18",
     "description": "TwinCAT licence status",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=purrmit&version=1.17.17#/purrmit.tar.gz",
-        "hash": "sha256:77ba37060a87a2c23f99143c2ef0b3d310a28a1d8b8d0fac998ceddd9709d07d"
+        "url": "https://api.zeugwerk.dev/download?tool=purrmit&version=1.17.18#/purrmit.tar.gz",
+        "hash": "sha256:859000071b04fdbd9210e68278f1373f3b268ac62b3f694deb1a91a148ff8599"
     }},
     "bin": "purrmit.exe",
     "checkver":     {
