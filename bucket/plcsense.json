@@ -1,11 +1,11 @@
 {
-    "version": "1.7.15",
+    "version": "1.7.16",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.15#/plcsense.tar.gz",
-        "hash": "sha256:533314b156e7885d587c79a48aed91bfd6be82ff6a70269cb8c26d093d0907f7"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.16#/plcsense.tar.gz",
+        "hash": "sha256:9139074f2e50e98af885c50343f37998401388d3c88b2eade51c4c8d3f6257fc"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,7 +14,12 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: read_plc_source gives a compiled library's types and members their own declarations",
-        "    For a type of a compiled library, read_plc_source shows each function block, program, function, interface, method and property with exactly its own declaration, with both parsers. A function block's declaration starts with its own documentation and no longer ends with the documentation of its first member; an interface's declaration ends at its header instead of repeating its members; a property's declaration is its PROPERTY line. A compiled library's property is always noted as having no body to read; with the tree-sitter parser it was taken for one with a body, [23707a9](https://github.com/Zeugwerk/plcsense/commit/23707a9e1d223c7109a43679541d56a282f87caf)"
+        "  - fix: plcsense reads a library version installed while it runs, instead of another installed version",
+        "    A pinned library version installed after plcsense started (with RepTool, the TwinCAT library repository dialog, Twinpack or a zkmake build) is read from its own archive from the next call on: list_plc_libraries reports it as resolved, and resolve_plc_symbol and the other tools read its types. Before, the MCP server kept the list of installed archives it made first, reported the reference as substituted and read the nearest other installed version until it was restarted",
+        "    This holds for a project asked about before the install and for one asked about for the first time after it, for the TwinCAT library repository, a managed_libraries.root and a project's _Libraries or .Zeugwerk/libraries folder. Removing a version from the library repository is noticed the same way. To notice an install, plcsense reads the times of the repository's distributor and library folders once per call; a lookup that finds its pinned version reads the list in memory, [db552cf](https://github.com/Zeugwerk/plcsense/commit/db552cf838d434d9ac22eb733337f7aec92d8adc)",
+        "  - feat: plcsense parses TwinCAT's type system once per process, so the call after an edit answers sooner",
+        "    plcsense read TwinCAT's own types (TcBaseTypes.tmc and the files beside it) again for every solution at load and after every edit. It now parses them once per process and gives each solution's model a copy of its own. The tool call after an edit takes about a third less time with the tree-sitter parser, and about 0.3 s less with the ANTLR parser, [16c98f4](https://github.com/Zeugwerk/plcsense/commit/16c98f416934e592e2329fb92bdcc33cf5b62094)",
+        "  - fix: plcsense reads PLC files that mention CONFIGURATION in a comment or a name",
+        "    A project file whose text held the word CONFIGURATION in upper case, in a comment or in a name such as E_CONFIGURATION_STATE, was left out when plcsense loaded a project or reparsed an edited file: its types were missing from every tool and its syntax errors were not reported. plcsense now leaves out only a file whose parse holds a CONFIGURATION declaration, as Pasta decides it, [0866aa8](https://github.com/Zeugwerk/plcsense/commit/0866aa8fedec0cd1b5c6553354c5e9aa5e81b067)"
     ]
 }
