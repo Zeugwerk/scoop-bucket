@@ -1,11 +1,11 @@
 {
-    "version": "1.6.18",
+    "version": "1.6.19",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.18#/plcsense.tar.gz",
-        "hash": "sha256:a75ff9314c7a4540b81cdd2844a243eb1fe0eb10b1367432f1793e7b247286e8"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.19#/plcsense.tar.gz",
+        "hash": "sha256:dd509277061a81a6f09698be4ca180b1d2ff67066003d21634d3b39a70291670"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,9 +14,7 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - doc: plcsense tells agents which folder to compile in with zkmake",
-        "    plcsense's instructions to agents now say to compile with zkmake once per changed module before each commit, with --root at the nearest .Zeugwerk/config.json above the change, not at the root of a monorepo, which builds every module. The zkmake skill says the same, [553086b](https://github.com/Zeugwerk/plcsense/commit/553086b5cd00598e8c88c34388201f34e4da3339)",
-        "  - doc: ACCEPTANCE.md describes plcsense's text-only MCP answers",
-        "    ACCEPTANCE.md now says that plcsense answers MCP clients with text only, without a structuredContent copy of the result, since plcsense 1.6.11 and 1.7.4. It gives the reason: Claude Code showed agents only that JSON copy instead of the text. It also says that plcsense tool prints the result as JSON. The entries for list_documentation_pages, the section advisory of get_plc_type_documentation and the readable list_plc_project, list_plc_libraries and find_plc_references answers no longer say the result is also sent as structuredContent, [8fbdc5b](https://github.com/Zeugwerk/plcsense/commit/8fbdc5bbbf4d82cf49b37d2ef41b920c58c94d05)"
+        "  - fix: read_plc_source gives a compiled library's types and members their own declarations",
+        "    For a type of a compiled library, read_plc_source shows each function block, program, function, interface, method and property with exactly its own declaration, with both parsers. A function block's declaration starts with its own documentation and no longer ends with the documentation of its first member; an interface's declaration ends at its header instead of repeating its members; a property's declaration is its PROPERTY line. A compiled library's property is always noted as having no body to read; with the tree-sitter parser it was taken for one with a body, [b255d25](https://github.com/Zeugwerk/plcsense/commit/b255d25c032cd1e5b357369a7f8ab6f1624f1ca1)"
     ]
 }
