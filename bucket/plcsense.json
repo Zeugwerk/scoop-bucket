@@ -1,11 +1,11 @@
 {
-    "version": "1.7.16",
+    "version": "1.7.17",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.16#/plcsense.tar.gz",
-        "hash": "sha256:9139074f2e50e98af885c50343f37998401388d3c88b2eade51c4c8d3f6257fc"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.17#/plcsense.tar.gz",
+        "hash": "sha256:7fa6b9e341269b7197f94ac298fe89fbcc5c4636e0860c3be44c3b6b99ecfd60"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,12 +14,11 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: plcsense reads a library version installed while it runs, instead of another installed version",
-        "    A pinned library version installed after plcsense started (with RepTool, the TwinCAT library repository dialog, Twinpack or a zkmake build) is read from its own archive from the next call on: list_plc_libraries reports it as resolved, and resolve_plc_symbol and the other tools read its types. Before, the MCP server kept the list of installed archives it made first, reported the reference as substituted and read the nearest other installed version until it was restarted",
-        "    This holds for a project asked about before the install and for one asked about for the first time after it, for the TwinCAT library repository, a managed_libraries.root and a project's _Libraries or .Zeugwerk/libraries folder. Removing a version from the library repository is noticed the same way. To notice an install, plcsense reads the times of the repository's distributor and library folders once per call; a lookup that finds its pinned version reads the list in memory, [db552cf](https://github.com/Zeugwerk/plcsense/commit/db552cf838d434d9ac22eb733337f7aec92d8adc)",
-        "  - feat: plcsense parses TwinCAT's type system once per process, so the call after an edit answers sooner",
-        "    plcsense read TwinCAT's own types (TcBaseTypes.tmc and the files beside it) again for every solution at load and after every edit. It now parses them once per process and gives each solution's model a copy of its own. The tool call after an edit takes about a third less time with the tree-sitter parser, and about 0.3 s less with the ANTLR parser, [16c98f4](https://github.com/Zeugwerk/plcsense/commit/16c98f416934e592e2329fb92bdcc33cf5b62094)",
-        "  - fix: plcsense reads PLC files that mention CONFIGURATION in a comment or a name",
-        "    A project file whose text held the word CONFIGURATION in upper case, in a comment or in a name such as E_CONFIGURATION_STATE, was left out when plcsense loaded a project or reparsed an edited file: its types were missing from every tool and its syntax errors were not reported. plcsense now leaves out only a file whose parse holds a CONFIGURATION declaration, as Pasta decides it, [0866aa8](https://github.com/Zeugwerk/plcsense/commit/0866aa8fedec0cd1b5c6553354c5e9aa5e81b067)"
+        "  - fix: validate_plc_project reads FB_init arguments from Pasta's parse and sees those of a generic instance",
+        "    The FbInit check of validate_plc_project and get_plc_diagnostics takes the arguments of a declaration's FB_init call (`fb : FB_X(1, nSize := 2);`) and of every `SUPER^.FB_init(...)` from Pasta (VariableModel.ConstructorArguments, UnboundReferenceSite.Arguments), each with the kind of its value from the parse tree, instead of scanning the source text for the type's name and its parentheses",
+        "    A generic instance such as `fb : FB_Buffer<5>(3);` is no longer reported as missing its constructor arguments. A double-quoted literal (\"text\") now counts as a string and is checked against the parameter's type, as a single-quoted one is; a hexadecimal, typed (`INT#5`) or exponent literal counts as a number. An output connection (`x => y`) counts as a named argument, [5245f05](https://github.com/Zeugwerk/plcsense/commit/5245f053d931fd55ff509e119a6f0bad3ddc3105)",
+        "  - fix: validate_plc_project takes a REF_TO variable for a reference, not for an instance of its function block",
+        "    The FbInit and AbstractFbInstantiation checks of validate_plc_project and get_plc_diagnostics now tell a pointer, a reference or an array from an instance by the structure Pasta reads for the declared type (VariableModel.TypeSpecification, MemberModel.TypeSpecification), instead of searching the type's text for POINTER, REFERENCE or ARRAY. A variable declared `REF_TO FB_X` is no longer reported as missing the constructor arguments of FB_X, and `REF_TO FB_Abstract` no longer as instantiating an abstract function block",
+        "    A compiled library has no source to parse, so its variables and STRUCT members get the same structure from the library's language model; the type text plcsense shows for them is spelled from it and does not change, [f9874b9](https://github.com/Zeugwerk/plcsense/commit/f9874b93202946f98e7a346cc0e4bc9e1523cbf2)"
     ]
 }
