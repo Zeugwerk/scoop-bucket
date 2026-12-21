@@ -1,11 +1,11 @@
 {
-    "version": "1.6.19",
+    "version": "1.6.20",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.19#/plcsense.tar.gz",
-        "hash": "sha256:dd509277061a81a6f09698be4ca180b1d2ff67066003d21634d3b39a70291670"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.20#/plcsense.tar.gz",
+        "hash": "sha256:561700274d91e5dbd2de43c4ba6bdbc1db61768ab8237d9d9478edfdf6ec5d81"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,7 +14,7 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: read_plc_source gives a compiled library's types and members their own declarations",
-        "    For a type of a compiled library, read_plc_source shows each function block, program, function, interface, method and property with exactly its own declaration, with both parsers. A function block's declaration starts with its own documentation and no longer ends with the documentation of its first member; an interface's declaration ends at its header instead of repeating its members; a property's declaration is its PROPERTY line. A compiled library's property is always noted as having no body to read; with the tree-sitter parser it was taken for one with a body, [b255d25](https://github.com/Zeugwerk/plcsense/commit/b255d25c032cd1e5b357369a7f8ab6f1624f1ca1)"
+        "  - fix: the installer's finish page wraps a long settings or log path instead of cutting it off",
+        "    The last page of the Windows installer names the plcsense settings file, and the install log when setup did not finish. With a long user name the path ran past the right edge of the page and its end was cut off. It now continues on the next line, broken after a backslash, [0587bcc](https://github.com/Zeugwerk/plcsense/commit/0587bcc2865cb206ab537b21c033885b726dae01)"
     ]
 }
