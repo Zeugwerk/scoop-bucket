@@ -1,11 +1,11 @@
 {
-    "version": "1.7.17",
+    "version": "1.7.18",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.17#/plcsense.tar.gz",
-        "hash": "sha256:7fa6b9e341269b7197f94ac298fe89fbcc5c4636e0860c3be44c3b6b99ecfd60"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.18#/plcsense.tar.gz",
+        "hash": "sha256:15f4b5b8a52750ff94e9012f6efe7f170c1c62503838ea1878c32cbeb2ed6220"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,11 +14,7 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: validate_plc_project reads FB_init arguments from Pasta's parse and sees those of a generic instance",
-        "    The FbInit check of validate_plc_project and get_plc_diagnostics takes the arguments of a declaration's FB_init call (`fb : FB_X(1, nSize := 2);`) and of every `SUPER^.FB_init(...)` from Pasta (VariableModel.ConstructorArguments, UnboundReferenceSite.Arguments), each with the kind of its value from the parse tree, instead of scanning the source text for the type's name and its parentheses",
-        "    A generic instance such as `fb : FB_Buffer<5>(3);` is no longer reported as missing its constructor arguments. A double-quoted literal (\"text\") now counts as a string and is checked against the parameter's type, as a single-quoted one is; a hexadecimal, typed (`INT#5`) or exponent literal counts as a number. An output connection (`x => y`) counts as a named argument, [5245f05](https://github.com/Zeugwerk/plcsense/commit/5245f053d931fd55ff509e119a6f0bad3ddc3105)",
-        "  - fix: validate_plc_project takes a REF_TO variable for a reference, not for an instance of its function block",
-        "    The FbInit and AbstractFbInstantiation checks of validate_plc_project and get_plc_diagnostics now tell a pointer, a reference or an array from an instance by the structure Pasta reads for the declared type (VariableModel.TypeSpecification, MemberModel.TypeSpecification), instead of searching the type's text for POINTER, REFERENCE or ARRAY. A variable declared `REF_TO FB_X` is no longer reported as missing the constructor arguments of FB_X, and `REF_TO FB_Abstract` no longer as instantiating an abstract function block",
-        "    A compiled library has no source to parse, so its variables and STRUCT members get the same structure from the library's language model; the type text plcsense shows for them is spelled from it and does not change, [f9874b9](https://github.com/Zeugwerk/plcsense/commit/f9874b93202946f98e7a346cc0e4bc9e1523cbf2)"
+        "  - fix: the installer's finish page wraps a long settings or log path instead of cutting it off",
+        "    The last page of the Windows installer names the plcsense settings file, and the install log when setup did not finish. With a long user name the path ran past the right edge of the page and its end was cut off. It now continues on the next line, broken after a backslash, [0681adf](https://github.com/Zeugwerk/plcsense/commit/0681adf248902b013eb66f832fda61219ed792d1)"
     ]
 }
