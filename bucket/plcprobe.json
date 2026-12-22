@@ -1,11 +1,11 @@
 {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "Zeugwerk MCP server that lets coding agents read, watch and debug running TwinCAT 3 PLCs",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=0.1.2#/plcprobe.tar.gz",
-        "hash": "sha256:fed8f07a556bb6550869aeb5932ae3ec85e17a54beb49c5f1a49831eca8c9204"
+        "url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=0.1.3#/plcprobe.tar.gz",
+        "hash": "sha256:2137b2a036f83ececfded2d6ee6a0e2c228cb333ddb5aa32f0646e243a09a197"
     }},
     "bin": "plcprobe.exe",
     "checkver":     {
@@ -14,6 +14,10 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=$version#/plcprobe.tar.gz"}}},
     "notes":     [
+        "  - feat: plcprobe setup registers it with Mistral Vibe (#75)",
+        "    plcprobe setup vibe adds plcprobe as a [[mcp_servers]] entry to %USERPROFILE%\\.vibe\\config.toml (VIBE_HOME moves it), which the Vibe CLI, its VS Code extension and Vibe Desktop share. plcprobe setup vibe --project writes .vibe/config.toml, which Vibe reads only in a trusted folder. Only plcprobe's entry changes, so comments and other settings in the file stay as they are. plcprobe setup --list shows whether Vibe is installed and where plcprobe is set up, and --remove takes the entry out again, [70a46bf](https://github.com/Zeugwerk/plcprobe/commit/70a46bfd8f9d7ba827f24da1bb4194210263a3e4)",
+        "  - doc: docs/recording.md records watch with task checked on the TwinCAT 3.1.4026 user mode runtime, where a triggered watch with task PlcTask beside a 1 ms task counted the 10 ms task's cycles, with one change point per cycle and none missed (#74)",
+        "    Without task the same watch counted the 1 ms task and said so in note, and a value of the 10 ms task changed every 10 cycles. A symbol of the 1 ms task counted in the 10 ms task showed about 10 change points per cycle, each with its own time. A name the PLC does not have was refused with both tasks and their cycle times, [cb6c916](https://github.com/Zeugwerk/plcprobe/commit/cb6c916bbcdef4124dc5b7a84d53e4b76af73dd5)",
         "  - feat: plcprobe update keeps the download token from PLCPROBE_TOKEN with the install, so the daily update check has it too, and a refused update leaves a line in update.log (#73)",
         "    When plcprobe update runs with a download token in PLCPROBE_TOKEN and succeeds, whether it installed a newer release or found plcprobe up to date, it keeps that token in the install record plcprobe.install.json and says so. The daily update check in plcprobe mcp then has a token even when the client starts plcprobe without PLCPROBE_TOKEN; the daily check keeps a token it finds in its own environment the same way. Set it once in a terminal with $env:PLCPROBE_TOKEN = '<your download token>' and run plcprobe update. plcprobe update --check and an update that fails keep nothing, a token the install keeps already is not written again, and the token itself is never printed or logged",
         "    A refused plcprobe update (a copy installed with Scoop, updates turned off by the IT policy, a development build, no download token, or another plcprobe updating at that moment) now writes why to %LOCALAPPDATA%\\plcprobe\\update.log, as every other update run does, [44d0646](https://github.com/Zeugwerk/plcprobe/commit/44d0646d7ff6cde637d962385d409851fe804385)",
