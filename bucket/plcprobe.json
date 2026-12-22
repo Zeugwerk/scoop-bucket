@@ -1,0 +1,24 @@
+{
+    "version": "0.0.0",
+    "description": "Zeugwerk MCP server that lets coding agents read, watch and debug running TwinCAT 3 PLCs",
+    "homepage": "https://zeugwerk.dev",
+    "license": "commercial",
+    "architecture": {
+        "64bit": {
+            "url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=0.0.0#/plcprobe.tar.gz",
+            "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        }
+    },
+    "bin": "plcprobe.exe",
+    "checkver": {
+        "url": "https://api.zeugwerk.dev/version?tool=plcprobe",
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=$version#/plcprobe.tar.gz"
+            }
+        }
+    }
+}
