@@ -1,11 +1,11 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Zeugwerk MCP server that lets coding agents read, watch and debug running TwinCAT 3 PLCs",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=0.1.0#/plcprobe.tar.gz",
-        "hash": "sha256:a2b9fc25d3ce6d2f04a2e43101f3398f2aa9a450f74a7757aa879d8bc1d2d961"
+        "url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=0.1.1#/plcprobe.tar.gz",
+        "hash": "sha256:0829ece00923010d82ab6dbf2ee9fc8ce7cafe8ea816a93841a47df784b46a0b"
     }},
     "bin": "plcprobe.exe",
     "checkver":     {
@@ -14,6 +14,13 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=$version#/plcprobe.tar.gz"}}},
     "notes":     [
+        "  - feat: plcprobe updates itself: an installed copy checks once a day for a newer signed release and installs it, and plcprobe update does it at once (#71)",
+        "    plcprobe update installs the newest plcprobe release now, and plcprobe update --check only tells whether there is one (exit code 0 up to date, 10 a newer release is there, 1 error). A copy the Windows installer or plcprobe install set up also checks by itself on Windows: about a minute after plcprobe mcp starts, at most once a day for all plcprobe processes of the user, and after a failure again a day later, then every three days",
+        "    An update installs a release only when its signature names Zeugwerk GmbH, as the running plcprobe.exe's does, and when the downloaded binary starts and reports the version the download API announced. It replaces only plcprobe.exe: the install record, the licence activation, the settings and the targets stay. A client that runs plcprobe keeps the old version until its next session, and the next plcprobe mcp deletes the old file. %LOCALAPPDATA%\\plcprobe\\update.log says what happened",
+        "    Downloads need a download token: PLCPROBE_TOKEN, or the one kept with the install. Set PLCPROBE_TOKEN before you run the installer or plcprobe install, and the install keeps it in plcprobe.install.json, so the daily check has it too. A malformed PLCPROBE_TOKEN stops plcprobe install",
+        "    Turn the automatic update off with the installer's new checkbox (/AUTOUPDATE=0 unattended), plcprobe install --auto-update off, PLCPROBE_AUTO_UPDATE=0 or \"auto_update\": false in %APPDATA%\\plcprobe\\settings.json; plcprobe update still works then. IT turns off both for every user of a machine with a DWORD DisableUpdates other than 0 under HKLM\\SOFTWARE\\Policies\\Zeugwerk\\Plcprobe. A copy installed with Scoop updates with scoop update plcprobe",
+        "    plcprobe 0.1.0 has no update: install this release over it with the installer once, and it updates itself from then on",
+        "    The privacy notice lists the update requests: they carry the download token and plcprobe's version, nothing from your PLCs or projects. Uninstalling also removes what an update cut short leaves in the install folder, [7659b94](https://github.com/Zeugwerk/plcprobe/commit/7659b94147439a289c5ad60fcaa3a8885ee6dc71)",
         "  - fix: with a start symbol, an experiment's trigger fires only in a cycle after the start was set, so a step the machine makes by itself while the experiment waits is no longer measured as its test run (#70)",
         "    docs/recording.md has the experiments checked on the UMRT: five runs of test project v3's loop with fKp 300 to 500 gave the model's overshoot and settling time and put fKp back after each, a value outside the range was refused with nothing written, and a server whose client went away in the middle of an experiment finished it and put fKp back before it stopped, [043a078](https://github.com/Zeugwerk/plcprobe/commit/043a07878e167f42c13ec17aa94f761e65d9808d)",
         "  - feat: experiment runs a tuning test on parameters a person allowed: it sets them within their ranges, starts a test run, records and measures it, and always puts them back (#69)",
