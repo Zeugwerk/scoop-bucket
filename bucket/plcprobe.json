@@ -1,11 +1,11 @@
 {
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Zeugwerk MCP server that lets coding agents read, watch and debug running TwinCAT 3 PLCs",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=0.1.1#/plcprobe.tar.gz",
-        "hash": "sha256:0829ece00923010d82ab6dbf2ee9fc8ce7cafe8ea816a93841a47df784b46a0b"
+        "url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=0.1.2#/plcprobe.tar.gz",
+        "hash": "sha256:fed8f07a556bb6550869aeb5932ae3ec85e17a54beb49c5f1a49831eca8c9204"
     }},
     "bin": "plcprobe.exe",
     "checkver":     {
@@ -14,6 +14,12 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcprobe&version=$version#/plcprobe.tar.gz"}}},
     "notes":     [
+        "  - feat: plcprobe update keeps the download token from PLCPROBE_TOKEN with the install, so the daily update check has it too, and a refused update leaves a line in update.log (#73)",
+        "    When plcprobe update runs with a download token in PLCPROBE_TOKEN and succeeds, whether it installed a newer release or found plcprobe up to date, it keeps that token in the install record plcprobe.install.json and says so. The daily update check in plcprobe mcp then has a token even when the client starts plcprobe without PLCPROBE_TOKEN; the daily check keeps a token it finds in its own environment the same way. Set it once in a terminal with $env:PLCPROBE_TOKEN = '<your download token>' and run plcprobe update. plcprobe update --check and an update that fails keep nothing, a token the install keeps already is not written again, and the token itself is never printed or logged",
+        "    A refused plcprobe update (a copy installed with Scoop, updates turned off by the IT policy, a development build, no download token, or another plcprobe updating at that moment) now writes why to %LOCALAPPDATA%\\plcprobe\\update.log, as every other update run does, [44d0646](https://github.com/Zeugwerk/plcprobe/commit/44d0646d7ff6cde637d962385d409851fe804385)",
+        "  - feat: watch takes task, also by the short name XAE shows, and says which task it counted (#72)",
+        "    A triggered watch counts the cycles of the task that task names, as record does: PlcTask finds the task the PLC calls Untitled1_PlcTask, and a name the PLC does not have is refused with the list of its tasks and their cycle times. Name the task that writes the watched symbols: on a PLC with a 1 ms and a 10 ms task, the cycle numbers and change points of the 10 ms task's symbols are then that task's, one per cycle, instead of the 1 ms task's, where each value repeated over ten cycles",
+        "    The result names the counted task in task. Without task, watch counts the fastest task as before, and on a PLC with several tasks its result says so in note and lists the tasks. A watch without a trigger takes task too: it is the task whose cycles tell that notifications still come, so the watch ends early when that task stops, [2978050](https://github.com/Zeugwerk/plcprobe/commit/2978050b6bd36198e4eb02835d86b7fc7f390a5f)",
         "  - feat: plcprobe updates itself: an installed copy checks once a day for a newer signed release and installs it, and plcprobe update does it at once (#71)",
         "    plcprobe update installs the newest plcprobe release now, and plcprobe update --check only tells whether there is one (exit code 0 up to date, 10 a newer release is there, 1 error). A copy the Windows installer or plcprobe install set up also checks by itself on Windows: about a minute after plcprobe mcp starts, at most once a day for all plcprobe processes of the user, and after a failure again a day later, then every three days",
         "    An update installs a release only when its signature names Zeugwerk GmbH, as the running plcprobe.exe's does, and when the downloaded binary starts and reports the version the download API announced. It replaces only plcprobe.exe: the install record, the licence activation, the settings and the targets stay. A client that runs plcprobe keeps the old version until its next session, and the next plcprobe mcp deletes the old file. %LOCALAPPDATA%\\plcprobe\\update.log says what happened",
