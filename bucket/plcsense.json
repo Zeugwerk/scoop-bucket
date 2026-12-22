@@ -1,11 +1,11 @@
 {
-    "version": "1.7.18",
+    "version": "1.7.19",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.18#/plcsense.tar.gz",
-        "hash": "sha256:15f4b5b8a52750ff94e9012f6efe7f170c1c62503838ea1878c32cbeb2ed6220"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.19#/plcsense.tar.gz",
+        "hash": "sha256:886f56af07aca6586ea0e58758aec21f73357a013e1c31d8c192f3536b0969f8"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,7 +14,19 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: the installer's finish page wraps a long settings or log path instead of cutting it off",
-        "    The last page of the Windows installer names the plcsense settings file, and the install log when setup did not finish. With a long user name the path ran past the right edge of the page and its end was cut off. It now continues on the next line, broken after a backslash, [0681adf](https://github.com/Zeugwerk/plcsense/commit/0681adf248902b013eb66f832fda61219ed792d1)"
+        "  - feat: validate honours zklint-disable suppressions and runs Pasta's analysis rules (#137)",
+        "    The twelve semantic checks now come from Pasta's built-in analysis rules, under the same codes and with the same messages, so validate reports the same diagnostics as before and validation.disabled_checks keeps working. NestedDeclarationMember can now be listed in disabled_checks too; it still runs when semantic_checks is false",
+        "    A finding is left out when the code suppresses it: // zklint-disable-next-line FbInit (several codes comma-separated) on the line before, or {attribute 'zklint-disable' := 'FbInit'} on the POU, method or property. TwinCAT compiles the attribute without a warning",
+        "    * refactor: plcsense loads workspaces and libraries through Pasta.Workspace, shared with zklint",
+        "    The workspace and library loading (solution discovery, placeholder resolution, the transitive library closure, the managed library repositories, the TwinCAT type system and the per-solution models) now comes from the Pasta.Workspace package, and validate runs the rules through its WorkspaceAnalysis, so zklint reports what validate reports. plcsense.json, its caching and every tool answer stay as they were",
+        "    * refactor: plcsense imports Zeugwerk.Pasta.Libraries, where WorkspaceScan and the library locator now live, [ed4c449](https://github.com/Zeugwerk/plcsense/commit/ed4c449eaddf544984e48a3fed4c870fb6cb0a95)",
+        "  - fix: on an upgrade the installer ticks an app it did not offer before, such as Mistral Vibe, when it finds that app (#133)",
+        "    The \"Connect your apps\" page of the Windows installer started every app from the previous install's choice, so an app new to the page started unticked on an upgrade even when it was installed, as Mistral Vibe did on upgrades from a version without it",
+        "    The installer now also remembers which apps it offered. An app you saw and left unticked stays unticked; an app new to the page is ticked when it is found on the machine, as on a first install",
+        "    An upgrade from an installer that did not remember this ticks Mistral Vibe when it is found or was ticked before; every other app keeps the previous choice. Silent installs and /AGENTS work as before, [6d60596](https://github.com/Zeugwerk/plcsense/commit/6d60596bc59e47ab29ca61ea2a3c469dfb2e632e)",
+        "  - feat: plcsense setup and plcsense install connect Mistral Vibe (#130)",
+        "    plcsense setup vibe adds plcsense as a [[mcp_servers]] entry to %USERPROFILE%\\.vibe\\config.toml (VIBE_HOME moves it), which the Vibe CLI, its VS Code extension and Vibe Desktop share. plcsense setup vibe --project writes .vibe/config.toml, which Vibe reads only in a trusted folder. Only that entry's lines change, so comments and other settings in the file stay as they are",
+        "    plcsense install and the Windows installer find Mistral Vibe (the vibe command, vibe.exe in ~/.local/bin, or Vibe's own files in ~/.vibe) and connect it with the other apps. --agents vibe, PLCSENSE_SETUP_AGENTS=vibe and /AGENTS=vibe name it, and all includes it. Updates repoint the Vibe entry and uninstall removes it, as for the other apps",
+        "    With zkmake installed, setup and install also offer the zkmake skill for Vibe; that needs a zkmake whose skill --install knows --agent vibe, [c379163](https://github.com/Zeugwerk/plcsense/commit/c37916338956b684d0dc52f705a81ffcc2f7d705)"
     ]
 }
