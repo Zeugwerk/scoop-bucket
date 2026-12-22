@@ -1,11 +1,11 @@
 {
-    "version": "1.6.21",
+    "version": "1.6.22",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.21#/plcsense.tar.gz",
-        "hash": "sha256:21493ee4d049c1c6a5abaf562b2b427e2d150d47fe7da16afc8d10057f638cb0"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.22#/plcsense.tar.gz",
+        "hash": "sha256:d24d5e203f5c0d46bc58c3e9fb211b0be236c452e1acb7b71e5e1c93dc98c50d"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,9 +14,9 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - feat: plcsense setup and plcsense install connect Mistral Vibe",
-        "    plcsense setup vibe adds plcsense as a [[mcp_servers]] entry to %USERPROFILE%\\.vibe\\config.toml (VIBE_HOME moves it), which the Vibe CLI, its VS Code extension and Vibe Desktop share. plcsense setup vibe --project writes .vibe/config.toml, which Vibe reads only in a trusted folder. Only that entry's lines change, so comments and other settings in the file stay as they are",
-        "    plcsense install and the Windows installer find Mistral Vibe (the vibe command, vibe.exe in ~/.local/bin, or Vibe's own files in ~/.vibe) and connect it with the other apps. --agents vibe, PLCSENSE_SETUP_AGENTS=vibe and /AGENTS=vibe name it, and all includes it. Updates repoint the Vibe entry and uninstall removes it, as for the other apps",
-        "    With zkmake installed, setup and install also offer the zkmake skill for Vibe; that needs a zkmake whose skill --install knows --agent vibe, [ded879b](https://github.com/Zeugwerk/plcsense/commit/ded879bf74f17630c428d6ffa7a421a2bd0d628a)"
+        "  - fix: on an upgrade the installer ticks an app it did not offer before, such as Mistral Vibe, when it finds that app (#134)",
+        "    The \"Connect your apps\" page of the Windows installer started every app from the previous install's choice, so an app new to the page started unticked on an upgrade even when it was installed, as Mistral Vibe did on upgrades from a version without it",
+        "    The installer now also remembers which apps it offered. An app you saw and left unticked stays unticked; an app new to the page is ticked when it is found on the machine, as on a first install",
+        "    An upgrade from an installer that did not remember this ticks Mistral Vibe when it is found or was ticked before; every other app keeps the previous choice. Silent installs and /AGENTS work as before, [14de11a](https://github.com/Zeugwerk/plcsense/commit/14de11add43d2d6ef289e40cb95414988c6c8d35)"
     ]
 }
