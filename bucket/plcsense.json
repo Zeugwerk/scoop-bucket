@@ -1,11 +1,11 @@
 {
-    "version": "1.6.22",
+    "version": "1.6.23",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.22#/plcsense.tar.gz",
-        "hash": "sha256:d24d5e203f5c0d46bc58c3e9fb211b0be236c452e1acb7b71e5e1c93dc98c50d"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.23#/plcsense.tar.gz",
+        "hash": "sha256:ff4c3ffa62499bb3420ee35144f93276f8dc7f000769841a43b0c191c6772f55"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,9 +14,7 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: on an upgrade the installer ticks an app it did not offer before, such as Mistral Vibe, when it finds that app (#134)",
-        "    The \"Connect your apps\" page of the Windows installer started every app from the previous install's choice, so an app new to the page started unticked on an upgrade even when it was installed, as Mistral Vibe did on upgrades from a version without it",
-        "    The installer now also remembers which apps it offered. An app you saw and left unticked stays unticked; an app new to the page is ticked when it is found on the machine, as on a first install",
-        "    An upgrade from an installer that did not remember this ticks Mistral Vibe when it is found or was ticked before; every other app keeps the previous choice. Silent installs and /AGENTS work as before, [14de11a](https://github.com/Zeugwerk/plcsense/commit/14de11add43d2d6ef289e40cb95414988c6c8d35)"
+        "  - fix: LibraryNotDirectlyReferenced says which library type an instance call uses instead of calling the project's variable a library symbol (#139)",
+        "    For a call of an instance whose function block comes from a library the project does not reference directly, such as timer(...); with timer : Tc2_Standard.TON, the message now reads \"'timer' is an instance of 'TON' from library 'Tc2_Standard', which project ... does not reference directly\" instead of \"'timer' is declared in library ...\". The sites the check reports are unchanged, [5c41949](https://github.com/Zeugwerk/plcsense/commit/5c41949c9920a9e1391d5c74f91448cb56d8f384)"
     ]
 }
