@@ -1,11 +1,11 @@
 {
-    "version": "1.6.23",
+    "version": "1.6.24",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.23#/plcsense.tar.gz",
-        "hash": "sha256:ff4c3ffa62499bb3420ee35144f93276f8dc7f000769841a43b0c191c6772f55"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.24#/plcsense.tar.gz",
+        "hash": "sha256:5bec0519b551cbbc6eda4470a2633dff169cdf005bccc1f25d65455aa7158823"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,7 +14,19 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: LibraryNotDirectlyReferenced says which library type an instance call uses instead of calling the project's variable a library symbol (#139)",
-        "    For a call of an instance whose function block comes from a library the project does not reference directly, such as timer(...); with timer : Tc2_Standard.TON, the message now reads \"'timer' is an instance of 'TON' from library 'Tc2_Standard', which project ... does not reference directly\" instead of \"'timer' is declared in library ...\". The sites the check reports are unchanged, [5c41949](https://github.com/Zeugwerk/plcsense/commit/5c41949c9920a9e1391d5c74f91448cb56d8f384)"
+        "  - fix: plcsense reads a library again when its archive comes back into its version folder, and searches types faster (#143)",
+        "    How the MCP server follows libraries that change while it runs:",
+        "    - A pinned library version whose archive was missing during a call is read from its own archive as soon as the archive is back, also when its version folder stayed in place or was created some time before the archive. Before, plcsense could keep reading the nearest other installed version until another library was installed or plcsense was restarted",
+        "    - When a version was just installed, all lookups that run at the same time read it. Before, some of them could still read another installed version",
+        "    - search_plc_types, and list_plc_libraries with include_type_names, no longer look up every library again on each call. Repeated searches are faster, most of all in a workspace with many projects or with pinned versions that are not installed, [8566dde](https://github.com/Zeugwerk/plcsense/commit/8566ddee0ce1a822f0e33d36711658b6faa6fba6)",
+        "  - fix: plcsense reads libraries that are installed or replaced and config files that are changed while it runs (#141)",
+        "    The MCP server kept some of what it had read from the library folders and from its config files until it was restarted. Now the next call answers with what is on disk:",
+        "    - A pinned library version installed after plcsense started (with RepTool, the TwinCAT library repository dialog, Twinpack or a zkmake build) is read from its own archive. Before, list_plc_libraries reported the reference as substituted, and resolve_plc_symbol and the other tools read the nearest other installed version. Removing a version is noticed the same way",
+        "    - A library referenced with * or without a version is read from a version installed since, also in a project's _Libraries folder and in .Zeugwerk/libraries",
+        "    - A library that was built and installed again under the same version is read again, with its types and the libraries it references",
+        "    - A _Libraries folder that TwinCAT creates with the first build of a project is searched",
+        "    - An archive that could not be opened, for example because it was being installed, is tried again with the next call. Before, every later call failed with the first error",
+        "    - A change to plcsense.json is noticed for the user's file (%APPDATA%\\Zeugwerk\\Plcsense\\plcsense.json on Windows) and for a file in the .Zeugwerk folder of a folder above the workspace, such as the root of a monorepo. Before, only the file in the workspace itself was watched",
+        "    With TwinCAT 4024, a library that references CODESYS' Standard is now followed to Tc2_Standard, as it already is with TwinCAT 4026: plcsense finds the placeholder profile of a managed_libraries.root written with an environment variable, such as %TWINCAT3DIR%\\Components\\Plc\\Managed Libraries, [d874b41](https://github.com/Zeugwerk/plcsense/commit/d874b41aa96d82515dbbe97fcc698a6cc92ae9fb)"
     ]
 }
