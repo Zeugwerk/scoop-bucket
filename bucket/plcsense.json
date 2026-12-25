@@ -1,11 +1,11 @@
 {
-    "version": "1.6.24",
+    "version": "1.6.25",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.24#/plcsense.tar.gz",
-        "hash": "sha256:5bec0519b551cbbc6eda4470a2633dff169cdf005bccc1f25d65455aa7158823"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.25#/plcsense.tar.gz",
+        "hash": "sha256:e4989b5b2de48af63d4a87661fb663dd613defb853246b925081dfc065f0cd2f"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,19 +14,15 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - fix: plcsense reads a library again when its archive comes back into its version folder, and searches types faster (#143)",
-        "    How the MCP server follows libraries that change while it runs:",
-        "    - A pinned library version whose archive was missing during a call is read from its own archive as soon as the archive is back, also when its version folder stayed in place or was created some time before the archive. Before, plcsense could keep reading the nearest other installed version until another library was installed or plcsense was restarted",
-        "    - When a version was just installed, all lookups that run at the same time read it. Before, some of them could still read another installed version",
-        "    - search_plc_types, and list_plc_libraries with include_type_names, no longer look up every library again on each call. Repeated searches are faster, most of all in a workspace with many projects or with pinned versions that are not installed, [8566dde](https://github.com/Zeugwerk/plcsense/commit/8566ddee0ce1a822f0e33d36711658b6faa6fba6)",
-        "  - fix: plcsense reads libraries that are installed or replaced and config files that are changed while it runs (#141)",
-        "    The MCP server kept some of what it had read from the library folders and from its config files until it was restarted. Now the next call answers with what is on disk:",
-        "    - A pinned library version installed after plcsense started (with RepTool, the TwinCAT library repository dialog, Twinpack or a zkmake build) is read from its own archive. Before, list_plc_libraries reported the reference as substituted, and resolve_plc_symbol and the other tools read the nearest other installed version. Removing a version is noticed the same way",
-        "    - A library referenced with * or without a version is read from a version installed since, also in a project's _Libraries folder and in .Zeugwerk/libraries",
-        "    - A library that was built and installed again under the same version is read again, with its types and the libraries it references",
-        "    - A _Libraries folder that TwinCAT creates with the first build of a project is searched",
-        "    - An archive that could not be opened, for example because it was being installed, is tried again with the next call. Before, every later call failed with the first error",
-        "    - A change to plcsense.json is noticed for the user's file (%APPDATA%\\Zeugwerk\\Plcsense\\plcsense.json on Windows) and for a file in the .Zeugwerk folder of a folder above the workspace, such as the root of a monorepo. Before, only the file in the workspace itself was watched",
-        "    With TwinCAT 4024, a library that references CODESYS' Standard is now followed to Tc2_Standard, as it already is with TwinCAT 4026: plcsense finds the placeholder profile of a managed_libraries.root written with an environment variable, such as %TWINCAT3DIR%\\Components\\Plc\\Managed Libraries, [d874b41](https://github.com/Zeugwerk/plcsense/commit/d874b41aa96d82515dbbe97fcc698a6cc92ae9fb)"
+        "  - feat: plcsense checks the license online once a day instead of at every start (#146)",
+        "    Every start of plcsense mcp and every plcsense tool call asked the license server, which adds up when coding agents start many sessions a day. Now plcsense asks once a day: while the last successful check is less than 24 hours old, a start uses its signed answer, verified again as for work without a connection. All plcsense processes of the same user on a machine share that check, and a running MCP server asks again 24 hours after the last check (or after licensing.refresh_interval_hours), not 24 hours after its start",
+        "    What this means when a license changes:",
+        "    - An answer without the plcsense entitlement is not reused, so a license bought meanwhile works at the next start",
+        "    - A license that was suspended or removed is refused at the next online check, so a start can still accept it for up to 24 hours after the last one",
+        "    - plcsense license status, activate and evaluate and plcsense install always ask the license server",
+        "    Working for up to 7 days without a connection stays as it was",
+        "    - A license whose user was banned stops working at the next online check, and works again without a new activation once the ban is lifted. Before, the ban counted as a missing answer and plcsense kept working for up to 7 days",
+        "    - An online answer that says valid has to name this machine's fingerprint, and redirects of the license server are not followed",
+        "    - Deactivating a license while a check is running, also in another plcsense process, leaves no stored answer behind, [633978a](https://github.com/Zeugwerk/plcsense/commit/633978a5014bc80e9374997017f091204fcaf987)"
     ]
 }
