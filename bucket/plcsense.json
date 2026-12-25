@@ -1,16 +1,21 @@
 {
-    "version": "1.7.23",
+    "version": "1.7.24",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.23#/plcsense.tar.gz",
-        "hash": "sha256:8be29b67fcd6da4acaf125bb89e255374e7d62186ff1bbe56bebce020bb92ac9"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.24#/plcsense.tar.gz",
+        "hash": "sha256:b81945270e0f6f119686c4f01293461453d850956c46150c965484e7d472f339"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
         "url": "https://api.zeugwerk.dev/version?tool=plcsense",
         "regex": "([\\d.]+)"
     },
-    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}}
+    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
+    "notes":     [
+        "  - feat: plcsense names zkmake to the agent only when the server can run it (#150)",
+        "    The MCP server instructions and the description of validate_plc_project tell the agent to compile with zkmake before each commit and to use zkmake for TcUnit only when zkmake is on the PATH of the plcsense server when it starts. Without zkmake they say that validate_plc_project is a seconds-scale check, not a TwinCAT compile, and that a full TwinCAT compile and TcUnit happen outside plcsense, so the agent is no longer sent to a tool it does not have",
+        "    Set PLCSENSE_ZKMAKE=0, or \"zkmake\": false in your user settings (%APPDATA%\\Zeugwerk\\Plcsense\\plcsense.json), to leave zkmake out although it is installed; PLCSENSE_ZKMAKE=1 or \"zkmake\": true names it when the server does not find it on its PATH, for example in an app started before zkmake was installed. The variable wins over the settings file. The server reads both when it starts, so restart it (Claude Code: /mcp) after a change, [bf8ddd5](https://github.com/Zeugwerk/plcsense/commit/bf8ddd505886fc288ff714aa0c40b0dd1d0e81e9)"
+    ]
 }
