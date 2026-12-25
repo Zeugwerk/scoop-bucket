@@ -1,16 +1,21 @@
 {
-    "version": "1.7.21",
+    "version": "1.7.22",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.21#/plcsense.tar.gz",
-        "hash": "sha256:8b1f972656be3a0b1936488f3a9c6055d89138b41bcc75dcbcd61e3af4d1ef22"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.22#/plcsense.tar.gz",
+        "hash": "sha256:bb6e55d8e6233b337dba53ed40c973fde545416e27fc5d23e4682d7471190afa"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
         "url": "https://api.zeugwerk.dev/version?tool=plcsense",
         "regex": "([\\d.]+)"
     },
-    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}}
+    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
+    "notes":     [
+        "  - fix: plcsense reads a library again that was replaced under the same version while it runs, and notices changes to config files outside the workspace (#142)",
+        "    - A library that was built and installed again under the same version, for example by a zkmake build into the TwinCAT library repository, is read again on the next call, with its types and the libraries it references. Before, the MCP server answered with the old types until it was restarted",
+        "    - A change to plcsense.json is noticed on the next call also for the user's file (%APPDATA%\\Zeugwerk\\Plcsense\\plcsense.json on Windows) and for a file in the .Zeugwerk folder of a folder above the workspace, such as the root of a monorepo. Before, only the file in the workspace itself was watched, [26881c2](https://github.com/Zeugwerk/plcsense/commit/26881c2afa691b37a18d73d1c9d9d8123027e3ed)"
+    ]
 }
