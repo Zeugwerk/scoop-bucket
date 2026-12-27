@@ -1,11 +1,11 @@
 {
-    "version": "1.7.24",
+    "version": "1.7.25",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.24#/plcsense.tar.gz",
-        "hash": "sha256:b81945270e0f6f119686c4f01293461453d850956c46150c965484e7d472f339"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.25#/plcsense.tar.gz",
+        "hash": "sha256:af9059ebb64da11a8ee527d698907d24f85863b7f9c95d3cb72fc7e74f24e79e"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,8 +14,9 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - feat: plcsense names zkmake to the agent only when the server can run it (#150)",
-        "    The MCP server instructions and the description of validate_plc_project tell the agent to compile with zkmake before each commit and to use zkmake for TcUnit only when zkmake is on the PATH of the plcsense server when it starts. Without zkmake they say that validate_plc_project is a seconds-scale check, not a TwinCAT compile, and that a full TwinCAT compile and TcUnit happen outside plcsense, so the agent is no longer sent to a tool it does not have",
-        "    Set PLCSENSE_ZKMAKE=0, or \"zkmake\": false in your user settings (%APPDATA%\\Zeugwerk\\Plcsense\\plcsense.json), to leave zkmake out although it is installed; PLCSENSE_ZKMAKE=1 or \"zkmake\": true names it when the server does not find it on its PATH, for example in an app started before zkmake was installed. The variable wins over the settings file. The server reads both when it starts, so restart it (Claude Code: /mcp) after a change, [bf8ddd5](https://github.com/Zeugwerk/plcsense/commit/bf8ddd505886fc288ff714aa0c40b0dd1d0e81e9)"
+        "  - feat: plcsense's evaluation window shares one schedule with Zeugwerk's other products, so users of several see one window a week (#153)",
+        "    On Windows, plcsense asks people whose evaluation licence is older than 30 days to buy a licence, in a small window at most once a week. That week now counts for all Zeugwerk products that show this window, and so does \"Don't remind me for 30 days\": someone who uses several of them sees one window a week, not one per product. The evaluation keeps working whatever the answer",
+        "    The schedule is now kept in %LOCALAPPDATA%\\Zeugwerk\\evaluation-notice.json instead of %LOCALAPPDATA%\\plcsense\\evaluation-notice.json. plcsense still reads the old file and never changes it, so a pause chosen before the update holds. Uninstalling plcsense leaves the shared schedule in place for the other products",
+        "    The text names the date of the evaluation licence instead of how long someone has been using plcsense, because one evaluation licence covers several products: \"Your evaluation licence is from 1 June 2026, and it keeps working. If plcsense has become part of your work, please buy a licence.\", [b05c279](https://github.com/Zeugwerk/plcsense/commit/b05c27939b57226a48e673a977d335ca522aec47)"
     ]
 }
