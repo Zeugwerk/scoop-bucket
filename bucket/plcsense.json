@@ -1,11 +1,11 @@
 {
-    "version": "1.7.25",
+    "version": "1.7.26",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.25#/plcsense.tar.gz",
-        "hash": "sha256:af9059ebb64da11a8ee527d698907d24f85863b7f9c95d3cb72fc7e74f24e79e"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.26#/plcsense.tar.gz",
+        "hash": "sha256:9cdcad9a13ab966e0f096ff81132b6383b8043defdde800c1115098596d926b5"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,9 +14,11 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - feat: plcsense's evaluation window shares one schedule with Zeugwerk's other products, so users of several see one window a week (#153)",
-        "    On Windows, plcsense asks people whose evaluation licence is older than 30 days to buy a licence, in a small window at most once a week. That week now counts for all Zeugwerk products that show this window, and so does \"Don't remind me for 30 days\": someone who uses several of them sees one window a week, not one per product. The evaluation keeps working whatever the answer",
-        "    The schedule is now kept in %LOCALAPPDATA%\\Zeugwerk\\evaluation-notice.json instead of %LOCALAPPDATA%\\plcsense\\evaluation-notice.json. plcsense still reads the old file and never changes it, so a pause chosen before the update holds. Uninstalling plcsense leaves the shared schedule in place for the other products",
-        "    The text names the date of the evaluation licence instead of how long someone has been using plcsense, because one evaluation licence covers several products: \"Your evaluation licence is from 1 June 2026, and it keeps working. If plcsense has become part of your work, please buy a licence.\", [b05c279](https://github.com/Zeugwerk/plcsense/commit/b05c27939b57226a48e673a977d335ca522aec47)"
+        "  - fix: find_plc_references lists global variables that are used without the name of their list (#154)",
+        "    TwinCAT lets code use a global variable without the name of its list: \"nStep := 10;\" means the same as \"GVL_Machine.nStep := 10;\" when the list has no attribute 'qualified_only'. Projects that mix procedural and object-oriented code often do both. find_plc_references listed only the uses with the name of the list, so an agent could take a variable for unused or miss a place that writes it. It now lists both, in bodies, methods, actions and property accessors",
+        "    The members and calls of a global function block instance are found the same way: \"fbStation.Start();\" is a use of the method Start and of the global variable fbStation",
+        "    A name means what it means for TwinCAT. A variable, property, method or action that is closer to the code hides the global variable of the same name, and the lists of the project come before those of the libraries it references. Lists with 'qualified_only' and libraries that are referenced for qualified access only need the name",
+        "    The name of an argument, as in \"F_Scale(nStep := 5)\", is no longer listed as a use of a type or variable of the same name",
+        "    validate_plc_project does not report LibraryNotDirectlyReferenced for the call of a function block instance that a referenced library declares, when only that library references the library of the type, [2c42dcd](https://github.com/Zeugwerk/plcsense/commit/2c42dcdb38ee2902d1c307a6c38b70ed709df41a)"
     ]
 }
