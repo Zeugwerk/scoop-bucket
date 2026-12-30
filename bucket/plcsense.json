@@ -1,29 +1,16 @@
 {
-    "version": "1.6.27",
+    "version": "1.6.28",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.27#/plcsense.tar.gz",
-        "hash": "sha256:e0ca5697de7af8f075e55cb7ace62a4e4f62d8b6de1c4e856af25d3066fa5cf9"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.6.28#/plcsense.tar.gz",
+        "hash": "sha256:a74b779b4bb7e5923de848bc9fd8461e5e899610e8f28953761feeead57f8042"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
         "url": "https://api.zeugwerk.dev/version?tool=plcsense",
         "regex": "([\\d.]+)"
     },
-    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
-    "notes":     [
-        "  - fix: plcsense reports no mistakes in code inside {IF} and in uses of TwinCAT's own types (#156)",
-        "    TwinCAT compiles the code between {IF} and {END_IF} only when the condition holds, and plcsense does not evaluate conditions. validate_plc_project and get_plc_diagnostics no longer report what their checks find there, in a declaration or in the statements of a body, because TwinCAT may accept that code. This holds for FbInit, AbstractFbInstantiation, ReservedIdentifier, VariableNameMatchesType, PropertyCalledAsMethod, FunctionBlockCalledAsFunction, LibraryNotDirectlyReferenced, QualifiedOnlyLibraryAccess, RenamedLibraryNamespace and NestedDeclarationMember, and for syntax errors in declarations",
-        "    A syntax error in the statements of a body is still reported, because TwinCAT reads those even in a part it leaves out. So is the warning about an extra semicolon (ExtraSemicolon)",
-        "    A library can declare a type with the name of one of TwinCAT's own types, as CAA Types Extern does with PVOID and XWORD. When such a library came along with another one, for example with the libraries of a visualization, LibraryNotDirectlyReferenced reported every PVOID in the project as a type of a library that is not referenced, although TwinCAT compiles it. QualifiedOnlyLibraryAccess did the same when the project references the library for qualified access only. Both now know that the name means TwinCAT's own type there. A name with the namespace of the library, such as CAA.PVOID, is still reported when the project does not reference the library",
-        "    TwinCAT's own types are read from its installation, or from the file that twincat.type_system in plcsense.json names. On a machine without them such a name is still taken for the type of the library, [07b5976](https://github.com/Zeugwerk/plcsense/commit/07b5976e55fb3032409c15003e3e9fe5f0d52e3b)",
-        "  - fix: find_plc_references lists global variables that are used without the name of their list (#155)",
-        "    TwinCAT lets code use a global variable without the name of its list: \"nStep := 10;\" means the same as \"GVL_Machine.nStep := 10;\" when the list has no attribute 'qualified_only'. Projects that mix procedural and object-oriented code often do both. find_plc_references listed only the uses with the name of the list, so an agent could take a variable for unused or miss a place that writes it. It now lists both, in bodies, methods, actions and property accessors",
-        "    The members and calls of a global function block instance are found the same way: \"fbStation.Start();\" is a use of the method Start and of the global variable fbStation",
-        "    A name means what it means for TwinCAT. A variable, property, method or action that is closer to the code hides the global variable of the same name, and the lists of the project come before those of the libraries it references. Lists with 'qualified_only' and libraries that are referenced for qualified access only need the name",
-        "    The name of an argument, as in \"F_Scale(nStep := 5)\", is no longer listed as a use of a type or variable of the same name",
-        "    validate_plc_project does not report LibraryNotDirectlyReferenced for the call of a function block instance that a referenced library declares, when only that library references the library of the type, [88626df](https://github.com/Zeugwerk/plcsense/commit/88626dfcb3f7a9708db6aa77be82049a3359a1b7)"
-    ]
+    "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}}
 }
