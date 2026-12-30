@@ -1,11 +1,11 @@
 {
-    "version": "1.7.27",
+    "version": "1.7.28",
     "description": "Plcsense enables AI agents to understand your TwinCAT libraries and docs, so they write against the real API, not memory.",
     "homepage": "https://zeugwerk.dev",
     "license": "commercial",
     "architecture": {"64bit":     {
-        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.27#/plcsense.tar.gz",
-        "hash": "sha256:70816b1ffea17414593c0796b2859828d98cb09e2a982a92587a1a826d7af533"
+        "url": "https://api.zeugwerk.dev/download?tool=plcsense&version=1.7.28#/plcsense.tar.gz",
+        "hash": "sha256:d509c6a5ca562040b86fe4647280aed65348461803e2a937eac286b1f0e59cd6"
     }},
     "bin": "plcsense.exe",
     "checkver":     {
@@ -14,8 +14,9 @@
     },
     "autoupdate": {"architecture": {"64bit": {"url": "https://api.zeugwerk.dev/download?tool=plcsense&version=$version#/plcsense.tar.gz"}}},
     "notes":     [
-        "  - feat: plcsense names the base of a struct and the members a function block is missing (#157)",
-        "    resolve_plc_symbol answers for a struct with an inheritance block now, as it does for a function block and an interface. For TYPE ST_Leaf EXTENDS ST_Middle, extends names ST_Middle, and baseChain lists all ancestors, nearest first, when there is more than the direct base. An agent sees that the struct has more members than its own declaration shows, and each name can be used as the next symbol_name. A base that plcsense cannot find is given as the code writes it",
-        "    When a function block lacks a method or a property accessor of an interface it implements, or leaves an ABSTRACT member of its base open, validate_plc_project and get_plc_diagnostics list these members in the message of the finding: Function block 'FB_Drive' does not implement interface 'I_Drive' completely. Missing: method 'Stop', property 'Speed' (Set). TwinCAT refuses such a block with C0087, C0431 or C0435. An agent can add the members right away, without reading the interface first. The code of the finding is MemberNotImplemented, also for validation.disabled_checks, [ba1013d](https://github.com/Zeugwerk/plcsense/commit/ba1013d142c7b3400cde5ccfe05a3b5254226af6)"
+        "  - feat: plcsense contains .NET 10, which gets security updates until November 2028 (#160)",
+        "    plcsense brings its own .NET runtime, so you do not have to install one. Until now that was .NET 8, for which Microsoft ended security updates on 10 November 2026. It is now .NET 10, in version 10.0.16 or newer. Tools, answers, settings and license stay as they are, and you get the change with the next update like any other",
+        "    Windows 10 and 11 work as before. On Linux plcsense now needs glibc 2.27 or newer, which Ubuntu has since 18.04 and Debian since 10. On macOS it no longer starts on version 11 or older",
+        "    The macOS downloads now always carry an ad-hoc signature, because a Mac with Apple Silicon starts no program without one, [fa14b39](https://github.com/Zeugwerk/plcsense/commit/fa14b399be74782bd76a24bb2ecc4bf2872ed424)"
     ]
 }
